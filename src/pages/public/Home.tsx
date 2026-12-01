@@ -5,11 +5,19 @@ import {
   Search,
   ShieldCheck,
 } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ButtonLink } from '../../components/ui/Button'
+import { ItemCard } from '../../components/items/ItemCard'
+import { Button, ButtonLink } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
+import { Spinner } from '../../components/ui/Spinner'
 import { CATEGORIES } from '../../lib/constants'
+import {
+  getCategories,
+  getItems,
+  type PublicItemReport,
+} from '../../services/itemService'
+import type { Category } from '../../types/database'
 
 const steps = [
   {
@@ -37,6 +45,58 @@ const steps = [
 export function Home() {
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
+
+  const [recent, setRecent] = useState<PublicItemReport[]>([])
+  const [recentLoading, setRecentLoading] = useState(true)
+  const [recentError, setRecentError] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
+
+  const [dbCategories, setDbCategories] = useState<Category[]>([])
+
+  // Latest reports, live from Supabase (Phase 4).
+  useEffect(() => {
+    let active = true
+    setRecentLoading(true)
+    setRecentError(false)
+    getItems({ limit: 4 })
+      .then((rows) => {
+        if (!active) return
+        setRecent(rows)
+        setRecentLoading(false)
+      })
+      .catch(() => {
+        if (!active) return
+        setRecentError(true)
+        setRecentLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [reloadKey])
+
+  // Categories from the DB so grid links can carry the real category UUID.
+  useEffect(() => {
+    let active = true
+    getCategories()
+      .then((rows) => {
+        if (active) setDbCategories(rows)
+      })
+      .catch(() => {
+        // Fall back to categoryName links, which Browse resolves by name.
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const categoryHref = (name: string): string => {
+    const match = dbCategories.find(
+      (c) => c.name.toLowerCase() === name.toLowerCase(),
+    )
+    return match
+      ? `/browse?category=${match.id}`
+      : `/browse?categoryName=${encodeURIComponent(name)}`
+  }
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault()
@@ -93,7 +153,7 @@ export function Home() {
             </button>
           </form>
           <p className="mt-3 text-xs text-white/50">
-            Searching takes you to Browse Items, where live reports from the database are listed (Phase 4).
+            Searching takes you to Browse Items, where live reports from the database are listed.
           </p>
         </div>
       </section>
@@ -128,7 +188,7 @@ export function Home() {
             {CATEGORIES.map(({ name, slug, icon: Icon, blurb }) => (
               <Link
                 key={slug}
-                to={`/browse?category=${slug}`}
+                to={categoryHref(name)}
                 className="group rounded-2xl border border-navy/10 bg-offwhite p-5 transition-colors hover:border-teal hover:bg-teal/5"
               >
                 <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/5 group-hover:bg-teal/10">
@@ -142,7 +202,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* Recently reported — honest empty state until Phase 4 data exists */}
+      {/* Recently reported — real data from Supabase (Phase 4) */}
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -155,16 +215,37 @@ export function Home() {
             View all items →
           </Link>
         </div>
-        <EmptyState
-          icon={ClipboardCheck}
-          title="No reports yet — be the first to report"
-          message="There are no lost or found reports in the database yet. When someone reports an item, it will appear here. Lost or found something? Start the first report."
-        >
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <ButtonLink to="/report-lost" variant="primary">Report a Lost Item</ButtonLink>
-            <ButtonLink to="/report-found" variant="accent">Report a Found Item</ButtonLink>
+
+        {recentLoading ? (
+          <Spinner label="Loading the latest reports…" />
+        ) : recentError ? (
+          <EmptyState
+            icon={ClipboardCheck}
+            title="Could not load recent reports"
+            message="The latest reports could not be loaded from the database just now. Please try again in a moment."
+          >
+            <Button variant="primary" onClick={() => setReloadKey((k) => k + 1)}>
+              Try again
+            </Button>
+          </EmptyState>
+        ) : recent.length === 0 ? (
+          <EmptyState
+            icon={ClipboardCheck}
+            title="No reports yet — be the first to report"
+            message="There are no lost or found reports in the database yet. When someone reports an item, it will appear here. Lost or found something? Start the first report."
+          >
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <ButtonLink to="/report-lost" variant="primary">Report a Lost Item</ButtonLink>
+              <ButtonLink to="/report-found" variant="accent">Report a Found Item</ButtonLink>
+            </div>
+          </EmptyState>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {recent.map((item) => (
+              <ItemCard key={item.id} item={item} />
+            ))}
           </div>
-        </EmptyState>
+        )}
       </section>
     </div>
   )

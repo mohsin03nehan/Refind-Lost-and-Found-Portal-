@@ -82,6 +82,13 @@ The full database is defined in SQL files under `supabase/migrations/`:
 - **Email confirmation is OFF** during development/testing (Authentication → Providers → Email), so new accounts can log in immediately. It can be switched ON later from the dashboard with no code change.
 - **First admin:** there is no admin signup. Register a normal account in the app, then promote it once in the Supabase SQL Editor: `update profiles set role = 'admin' where email = 'you@example.com';` — the full admin dashboard arrives in Phase 6.
 
+### Items & browsing (Phase 4)
+
+- Report Lost / Report Found forms, Browse / Lost / Found listings, search + filters, Item Details and My Reports are all real and live in `src/services/itemService.ts` with components in `src/components/items/`.
+- **Every list comes from Supabase** — there are no hardcoded item arrays or sample data anywhere. Browse filters live in the URL (`?q=`, `?type=`, `?category=`, `?location=`, `?status=`, `?from=`, `?to=`, `?sort=`), so links can land pre-filtered.
+- Item photos upload to the `item-images` Storage bucket inside the uploader's own folder; owners can mark their reports returned/resolved, reopen them, or delete them from **My Reports** (RLS enforces ownership in the database).
+- **Private details stay private:** public queries select an explicit safe column list from `item_reports` only. `item_private_details` is written once at report creation (for the owner) and is *never* queried by any public page — browse, search, details and reporter info can never leak identifying details, phone numbers or emails.
+
 Settled project decisions:
 
 - **Email confirmation is OFF** during development/testing (Supabase → Authentication settings), so test accounts work instantly. It can be switched ON later from the dashboard with no code change.
@@ -103,7 +110,8 @@ Settled project decisions:
     ├── index.css           # Tailwind v4 theme (brand colors + fonts)
     ├── lib/
     │   ├── supabaseClient.ts   # single Supabase client, from env vars
-    │   └── constants.ts        # 9 brief categories, status labels/colors
+    │   ├── constants.ts        # 9 brief categories, status labels/colors
+    │   └── format.ts           # shared date formatting helpers
     ├── types/
     │   └── database.ts         # Profile, Category, ItemReport,
     │                           # ItemPrivateDetails, Claim, Notification
@@ -111,10 +119,12 @@ Settled project decisions:
     │   └── AuthContext.tsx     # session, profile, role, signOut
     ├── services/
     │   ├── authService.ts      # sign up / in / out, password reset + update
-    │   └── profileService.ts   # profile read/update, avatar upload
+    │   ├── profileService.ts   # profile read/update, avatar upload
+    │   └── itemService.ts      # reports CRUD, browse/search, image upload
     ├── components/
     │   ├── layout/   # Navbar, Footer, PublicLayout, DashboardLayout, AdminLayout
     │   ├── auth/     # AuthCard + shared form banners/fields for auth pages
+    │   ├── items/    # ItemCard, ItemFilters, ImageUploader, ReportItemForm
     │   └── ui/       # Button, Spinner, EmptyState, StatusBadge, PlaceholderPage
     ├── pages/
     │   ├── public/   # Home, BrowseItems, LostItems, FoundItems, ItemDetails
@@ -145,7 +155,7 @@ Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repo
 | 1 | Project setup — scaffold, theme, router, layouts, placeholder pages | ✅ Done |
 | 2 | Supabase database — SQL migrations, RLS, storage, seed categories | ✅ Done — SQL run in the Supabase project (see Database setup above) |
 | 3 | Authentication + user profile — real sign up / login / logout / forgot + reset password, profile settings with avatar upload | ✅ Done |
-| 4 | Item reports — report lost/found, browse, search/filter, item details | ⏳ Pending |
+| 4 | Item reports — report lost/found, browse, search/filter, item details | ✅ Done |
 | 5 | Claims + notifications (Realtime) + user dashboard | ⏳ Pending |
 | 6 | Admin dashboard — users, reports, claims | ⏳ Pending |
 | 7 | Testing (full journey + cross-user privacy checks) and polish | ⏳ Pending |
