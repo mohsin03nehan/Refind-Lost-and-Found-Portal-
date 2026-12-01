@@ -1,0 +1,72 @@
+import {
+  Bell,
+  ClipboardList,
+  FileCheck2,
+  FilePlus2,
+  HandHeart,
+  LayoutDashboard,
+  SearchCheck,
+  UserRound,
+} from 'lucide-react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
+
+const links = [
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/report-lost', label: 'Report Lost Item', icon: FilePlus2 },
+  { to: '/report-found', label: 'Report Found Item', icon: HandHeart },
+  { to: '/my-reports', label: 'My Reports', icon: ClipboardList },
+  { to: '/my-claims', label: 'My Claims', icon: FileCheck2 },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
+  { to: '/profile', label: 'Profile Settings', icon: UserRound },
+]
+
+const itemClass = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+    isActive
+      ? 'bg-navy text-white'
+      : 'text-slate-text hover:bg-navy/5 hover:text-navy'
+  }`
+
+export function DashboardLayout() {
+  const { profile, user } = useAuth()
+
+  return (
+    <div className="flex min-h-screen flex-col bg-offwhite lg:flex-row">
+      <aside className="w-full shrink-0 border-b border-navy/10 bg-white lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-between px-4 py-4 lg:px-5">
+          <Link to="/" className="flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal">
+              <SearchCheck className="h-5 w-5 text-white" />
+            </span>
+            <span className="font-heading text-lg font-bold text-navy">
+              Re<span className="text-teal">Find</span>
+            </span>
+          </Link>
+          <Link to="/" className="text-xs font-medium text-slate-text/70 hover:text-navy lg:hidden">
+            Back to site
+          </Link>
+        </div>
+        <div className="px-4 pb-2 lg:px-5">
+          <p className="truncate text-sm font-semibold text-navy">
+            {profile?.full_name ?? 'My Account'}
+          </p>
+          <p className="truncate text-xs text-slate-text/65">
+            {profile?.email ?? user?.email ?? ''}
+          </p>
+        </div>
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-4 lg:flex-col lg:overflow-visible">
+          {links.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} className={itemClass}>
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+      <main className="min-w-0 flex-1">
+        <Outlet />
+      </main>
+    </div>
+  )
+}
