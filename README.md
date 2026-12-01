@@ -80,7 +80,7 @@ The full database is defined in SQL files under `supabase/migrations/`:
 - Sign up, login, logout, forgot password and reset password are real Supabase Auth flows (`src/services/authService.ts`); profile reads/writes and avatar uploads live in `src/services/profileService.ts`.
 - A `profiles` row is created automatically by the database trigger on signup, using the full name sent with the signup request.
 - **Email confirmation is OFF** during development/testing (Authentication → Providers → Email), so new accounts can log in immediately. It can be switched ON later from the dashboard with no code change.
-- **First admin:** there is no admin signup. Register a normal account in the app, then promote it once in the Supabase SQL Editor: `update profiles set role = 'admin' where email = 'you@example.com';` — the full admin dashboard arrives in Phase 6.
+- **First admin:** there is no admin signup. Register a normal account in the app, then promote it once in the Supabase SQL Editor: `update profiles set role = 'admin' where email = 'you@example.com';` — see the **Admin (Phase 6)** section below for what the admin dashboard can do.
 
 ### Items & browsing (Phase 4)
 
@@ -95,6 +95,25 @@ The full database is defined in SQL files under `supabase/migrations/`:
 - **Private proof stays private:** the claim's `private_verification_details` are written once by the claim form and are *never selected back* by any Phase 5 list or page — the admin reads them in the Phase 6 review screen.
 - **Notifications** (`src/services/notificationService.ts` + `src/hooks/useNotifications.ts`): notifications are created **only by the database triggers** (claim submitted → admins + item reporter; claim decided → claimant; report status changed by someone else → owner), so they can never be forged or skipped by the frontend. The Notifications page, the navbar bell and the dashboard sidebar show the live unread count, and **Supabase Realtime** delivers new notifications without a page reload.
 - **User Dashboard** (`src/pages/user/Dashboard.tsx`): lost / found / active / resolved-or-returned report counts and pending / approved claim counts are all real `count` queries against Supabase — nothing is hardcoded — alongside recent reports, recent claims and recent notifications.
+
+### Admin (Phase 6)
+
+The admin dashboard (`/admin`, pages in `src/pages/admin/`, data in `src/services/adminService.ts`) is guarded twice: `AdminRoute` in the frontend **and** admin RLS policies in the database, so a non-admin is blocked even with a crafted API request.
+
+**Making the first admin:** there is deliberately no admin sign-up. Register a normal account in the app first, then promote it once in the Supabase **SQL Editor**:
+
+```sql
+update profiles set role = 'admin' where email = 'you@example.com';
+```
+
+That one line is the *only* way to become an admin. It works from the SQL editor because trusted server-side contexts bypass the self-escalation guard; the same change attempted from the browser by a non-admin is refused by the guard trigger (migration 002) and RLS (migration 003). Afterwards, existing admins can promote/demote further admins from **Manage Users**.
+
+**What an admin can do:**
+
+- **Admin Dashboard** — live platform counts (total users, total / lost / found / active reports, pending claims, recoveries i.e. returned reports, suspended users) plus the working queues: pending claims, latest reports, newest users.
+- **Manage Users** — search all users; promote to admin / demote to user; suspend / unsuspend. An admin cannot demote or suspend their own account from this screen.
+- **Manage Reports** — moderate *every* report, including `removed` ones the public can no longer see: move a report to any lifecycle status (Active / Claimed / Resolved / Returned / Removed) or delete it permanently (deleting also removes its claims and private identifying details by cascade). Status changes notify the reporter automatically via the database trigger.
+- **Manage Claims** — the claim desk (decision D5: **admins are the only people who can operate claims** — finders and claimants can view status but can never approve or reject). Each claim shows the item, claimant, finder, reason and — inside an expandable, clearly marked review section — the claimant's **private verification details**, which are rendered *only* on this screen. **Approve** marks the item as Claimed; **Mark completed** (after handover) marks the claim Completed and the item Returned; **Reject** leaves the item active. Claimants and finders are notified automatically on every decision.
 
 Settled project decisions:
 
@@ -131,12 +150,14 @@ Settled project decisions:
     │   ├── profileService.ts   # profile read/update, avatar upload
     │   ├── itemService.ts      # reports CRUD, browse/search, image upload
     │   ├── claimService.ts     # claim submit (admin-only decisions), my claims
-    │   └── notificationService.ts # notifications read/mark-read + Realtime sub
+    │   ├── notificationService.ts # notifications read/mark-read + Realtime sub
+    │   └── adminService.ts   # admin stats, users, report moderation, claim review
     ├── components/
     │   ├── layout/   # Navbar, Footer, PublicLayout, DashboardLayout, AdminLayout
     │   ├── auth/     # AuthCard + shared form banners/fields for auth pages
     │   ├── items/    # ItemCard, ItemFilters, ImageUploader, ReportItemForm
     │   ├── claims/   # ClaimForm (private proof entry — admin decides, D5)
+    │   ├── admin/    # ConfirmAction (two-step confirm for admin actions)
     │   ├── notifications/ # NotificationItem (icon per type, mark-read + open item)
     │   ├── dashboard/ # StatCard for the user dashboard counts
     │   └── ui/       # Button, Spinner, EmptyState, StatusBadge, PlaceholderPage
@@ -171,7 +192,7 @@ Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repo
 | 3 | Authentication + user profile — real sign up / login / logout / forgot + reset password, profile settings with avatar upload | ✅ Done |
 | 4 | Item reports — report lost/found, browse, search/filter, item details | ✅ Done |
 | 5 | Claims + notifications (Realtime) + user dashboard | ✅ Done |
-| 6 | Admin dashboard — users, reports, claims | ⏳ Pending |
+| 6 | Admin dashboard — users, reports, claims | ✅ Done |
 | 7 | Testing (full journey + cross-user privacy checks) and polish | ⏳ Pending |
 | 8 | Vercel deployment + final documentation | ⏳ Pending |
 
