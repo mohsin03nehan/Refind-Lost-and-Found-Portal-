@@ -189,7 +189,7 @@ Settled project decisions:
 
 ## Deployment (Phase 8)
 
-Live app: _deployment in progress — URL will be added here_
+Live app: **https://refind-lost-and-found-portal.vercel.app/** (deployed 2026-12-01; verified live — homepage, SPA deep links, and the production bundle connected to the real Supabase project)
 
 The frontend is hosted on **Vercel**, connected to this GitHub repository. The repo root contains a `vercel.json` (Vite framework, `npm run build`, output `dist`, SPA rewrite of all routes to `index.html`), so the import needs almost no manual settings.
 
@@ -235,7 +235,7 @@ So that password-reset and email links land on the deployed app, go to Supabase 
 | 5 | Claims + notifications (Realtime) + user dashboard | ✅ Done |
 | 6 | Admin dashboard — users, reports, claims | ✅ Done |
 | 7 | Testing (full journey + cross-user privacy checks) and polish | ✅ Done — quality sweep, test report (docs/TESTING.md), migration 007 applied live; consolidated regression 15/15 passed incl. the suspension cycle |
-| 8 | Vercel deployment + final documentation | 🔄 In progress — vercel.json + deployment guide ready; awaiting the owner's Vercel import |
+| 8 | Vercel deployment + final documentation | ✅ Done — live at https://refind-lost-and-found-portal.vercel.app/ (auto-deploys on every push to main) |
 
 ## License
 
