@@ -9,7 +9,9 @@ export function ProtectedRoute() {
 
   if (loading) return <Spinner label="Checking your session…" />
   if (!session) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+    // Pass the full attempted location so Login can send the user back
+    // to exactly where they were headed (path + query string).
+    return <Navigate to="/login" replace state={{ from: location }} />
   }
   return <Outlet />
 }

@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from 'react-router-dom'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { Spinner } from '../components/ui/Spinner'
 import { useAuth } from '../context/AuthContext'
 
@@ -10,9 +10,12 @@ import { useAuth } from '../context/AuthContext'
  */
 export function AdminRoute() {
   const { session, profile, loading } = useAuth()
+  const location = useLocation()
 
   if (loading) return <Spinner label="Checking admin access…" />
-  if (!session) return <Navigate to="/login" replace />
+  if (!session) {
+    return <Navigate to="/login" replace state={{ from: location }} />
+  }
   if (profile?.role !== 'admin') return <Navigate to="/dashboard" replace />
   return <Outlet />
 }

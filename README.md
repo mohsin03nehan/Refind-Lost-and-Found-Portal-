@@ -75,6 +75,13 @@ The full database is defined in SQL files under `supabase/migrations/`:
 
 > Status: the Phase 2 SQL is **written** (this repository). It becomes live as soon as it is run in the Supabase project with the steps above — running it is a one-time, one-paste step.
 
+### Authentication notes (Phase 3)
+
+- Sign up, login, logout, forgot password and reset password are real Supabase Auth flows (`src/services/authService.ts`); profile reads/writes and avatar uploads live in `src/services/profileService.ts`.
+- A `profiles` row is created automatically by the database trigger on signup, using the full name sent with the signup request.
+- **Email confirmation is OFF** during development/testing (Authentication → Providers → Email), so new accounts can log in immediately. It can be switched ON later from the dashboard with no code change.
+- **First admin:** there is no admin signup. Register a normal account in the app, then promote it once in the Supabase SQL Editor: `update profiles set role = 'admin' where email = 'you@example.com';` — the full admin dashboard arrives in Phase 6.
+
 Settled project decisions:
 
 - **Email confirmation is OFF** during development/testing (Supabase → Authentication settings), so test accounts work instantly. It can be switched ON later from the dashboard with no code change.
@@ -102,8 +109,12 @@ Settled project decisions:
     │                           # ItemPrivateDetails, Claim, Notification
     ├── context/
     │   └── AuthContext.tsx     # session, profile, role, signOut
+    ├── services/
+    │   ├── authService.ts      # sign up / in / out, password reset + update
+    │   └── profileService.ts   # profile read/update, avatar upload
     ├── components/
     │   ├── layout/   # Navbar, Footer, PublicLayout, DashboardLayout, AdminLayout
+    │   ├── auth/     # AuthCard + shared form banners/fields for auth pages
     │   └── ui/       # Button, Spinner, EmptyState, StatusBadge, PlaceholderPage
     ├── pages/
     │   ├── public/   # Home, BrowseItems, LostItems, FoundItems, ItemDetails
@@ -132,8 +143,8 @@ Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repo
 |---|---|---|
 | 0 | Pre-development plan (understanding, architecture, schema, roadmap) | ✅ Done |
 | 1 | Project setup — scaffold, theme, router, layouts, placeholder pages | ✅ Done |
-| 2 | Supabase database — SQL migrations, RLS, storage, seed categories | ✅ SQL written — becomes live once run in the Supabase project (see Database setup above) |
-| 3 | Authentication + user profile | ⏳ Pending |
+| 2 | Supabase database — SQL migrations, RLS, storage, seed categories | ✅ Done — SQL run in the Supabase project (see Database setup above) |
+| 3 | Authentication + user profile — real sign up / login / logout / forgot + reset password, profile settings with avatar upload | ✅ Done |
 | 4 | Item reports — report lost/found, browse, search/filter, item details | ⏳ Pending |
 | 5 | Claims + notifications (Realtime) + user dashboard | ⏳ Pending |
 | 6 | Admin dashboard — users, reports, claims | ⏳ Pending |

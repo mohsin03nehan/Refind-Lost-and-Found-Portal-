@@ -10,8 +10,17 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
-  const { user, isAdmin, signOut } = useAuth()
+  const { user, profile, isAdmin, signOut } = useAuth()
   const navigate = useNavigate()
+
+  const displayName = profile?.full_name ?? user?.email ?? ''
+  const initials =
+    displayName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('') || '?'
 
   const handleSignOut = async () => {
     await signOut()
@@ -45,12 +54,34 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           {user ? (
-            <button
-              onClick={handleSignOut}
-              className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-            >
-              <LogOut className="h-4 w-4" /> Sign out
-            </button>
+            <>
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/10"
+                title="Profile settings"
+              >
+                {profile?.avatar_url ? (
+                  <img
+                    src={profile.avatar_url}
+                    alt=""
+                    className="h-8 w-8 rounded-full border border-white/30 object-cover"
+                  />
+                ) : (
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-xs font-bold text-white">
+                    {initials}
+                  </span>
+                )}
+                <span className="max-w-36 truncate text-sm font-medium text-white">
+                  {displayName}
+                </span>
+              </Link>
+              <button
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+              >
+                <LogOut className="h-4 w-4" /> Sign out
+              </button>
+            </>
           ) : (
             <>
               <Link
@@ -91,12 +122,17 @@ export function Navbar() {
               <NavLink to="/admin" className={linkClass} onClick={() => setOpen(false)}>Admin</NavLink>
             )}
             {user ? (
-              <button
-                onClick={handleSignOut}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
-              >
-                <LogOut className="h-4 w-4" /> Sign out
-              </button>
+              <>
+                <p className="mt-2 truncate px-1 text-sm font-medium text-white/85">
+                  Signed in as {displayName}
+                </p>
+                <button
+                  onClick={handleSignOut}
+                  className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
+                >
+                  <LogOut className="h-4 w-4" /> Sign out
+                </button>
+              </>
             ) : (
               <div className="mt-2 flex gap-2">
                 <Link to="/login" onClick={() => setOpen(false)} className="flex-1 rounded-xl bg-white/10 px-4 py-2.5 text-center text-sm font-semibold text-white">
