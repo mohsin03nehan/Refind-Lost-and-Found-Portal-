@@ -53,7 +53,27 @@ npm run preview  # preview the production build
 
 ## Supabase Setup
 
-The database is created with SQL migration files that live in `supabase/migrations/` — **these arrive in Phase 2** (schema, profiles trigger, RLS policies, storage buckets/policies, notification triggers, and the 9 seeded categories). Until then, the app runs with placeholder pages and no database tables are required.
+### Database setup (Phase 2)
+
+The full database is defined in SQL files under `supabase/migrations/`:
+
+| File | Contents |
+|---|---|
+| `001_schema.sql` | The 6 tables (`profiles`, `categories`, `item_reports`, `item_private_details`, `claims`, `notifications`), `updated_at` triggers, indexes |
+| `002_profiles_trigger.sql` | `is_admin()` helper, auto-profile creation on signup, role/suspension self-escalation guard |
+| `003_rls_policies.sql` | Grants + Row Level Security policies for all tables |
+| `004_storage.sql` | Storage buckets (`item-images`, `avatars`) + storage policies |
+| `005_notifications_triggers.sql` | Notification triggers (claims + report status changes) + Realtime publication |
+| `006_seed_categories.sql` | The 9 item categories |
+
+**To create the database:**
+
+1. Open your Supabase project → **SQL Editor** → **New query**.
+2. Paste the combined file **`ReFind-Phase2-Database.sql`** (all six migrations in one file, in order) and click **Run** — *or* run the files in `supabase/migrations/` one by one in order `001` → `006`.
+3. Then go to **Authentication → Providers → Email** and turn **OFF** "Confirm email" (decision D1: off during development/testing so test accounts work instantly; it can be turned on later with no code change).
+4. Nothing else to create by hand: the storage buckets `item-images` and `avatars` are created by `004_storage.sql`, and the categories are seeded by `006_seed_categories.sql`.
+
+> Status: the Phase 2 SQL is **written** (this repository). It becomes live as soon as it is run in the Supabase project with the steps above — running it is a one-time, one-paste step.
 
 Settled project decisions:
 
@@ -67,7 +87,9 @@ Settled project decisions:
 ├── index.html
 ├── .env.example            # placeholder env vars only — no real keys
 ├── public/
-├── supabase/migrations/    # Phase 2 (not yet added)
+├── supabase/migrations/    # Phase 2 SQL: 001 schema, 002 profile triggers,
+│                           # 003 RLS policies, 004 storage, 005 notification
+│                           # triggers, 006 seed categories
 └── src/
     ├── main.tsx
     ├── App.tsx             # router + route guards
@@ -110,7 +132,7 @@ Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repo
 |---|---|---|
 | 0 | Pre-development plan (understanding, architecture, schema, roadmap) | ✅ Done |
 | 1 | Project setup — scaffold, theme, router, layouts, placeholder pages | ✅ Done |
-| 2 | Supabase database — SQL migrations, RLS, storage, seed categories | ⏳ Pending |
+| 2 | Supabase database — SQL migrations, RLS, storage, seed categories | ✅ SQL written — becomes live once run in the Supabase project (see Database setup above) |
 | 3 | Authentication + user profile | ⏳ Pending |
 | 4 | Item reports — report lost/found, browse, search/filter, item details | ⏳ Pending |
 | 5 | Claims + notifications (Realtime) + user dashboard | ⏳ Pending |
