@@ -11,11 +11,15 @@ import {
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ErrorBanner, SuccessBanner } from '../../components/auth/AuthCard'
+import { ClaimForm } from '../../components/claims/ClaimForm'
 import { ReportTypeBadge } from '../../components/items/ItemCard'
-import { ButtonLink } from '../../components/ui/Button'
+import { Button, ButtonLink } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { Spinner } from '../../components/ui/Spinner'
-import { ReportStatusBadge } from '../../components/ui/StatusBadge'
+import {
+  ClaimStatusBadge,
+  ReportStatusBadge,
+} from '../../components/ui/StatusBadge'
 import { useAuth } from '../../context/AuthContext'
 import {
   formatDateTime,
@@ -23,9 +27,25 @@ import {
   formatMonthYear,
 } from '../../lib/format'
 import {
+  getMyClaimForItem,
+  type ClaimRecord,
+} from '../../services/claimService'
+import {
   getItemById,
   type ItemWithReporter,
 } from '../../services/itemService'
+import type { ClaimStatus } from '../../types/database'
+
+/** What the claimant sees for each claim status (claims: admin-only, D5). */
+const CLAIM_GUIDANCE: Record<ClaimStatus, string> = {
+  pending:
+    'Your claim is waiting for review. Only an admin can approve or reject claims — you will be notified when there is a decision.',
+  approved:
+    'An admin approved your claim. Coordinate the handover to collect your item, and the report can then be marked returned.',
+  rejected:
+    'An admin reviewed your proof and rejected this claim. If you have stronger proof of ownership, you can submit a new claim below.',
+  completed: 'This claim has been completed — the recovery process is finished.',
+}
 
 interface DetailsLocationState {
   message?: string
@@ -58,6 +78,11 @@ export function ItemDetails() {
   const [notFound, setNotFound] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  // My existing claim on this item (Phase 5) — drives the claim box.
+  const [myClaim, setMyClaim] = useState<ClaimRecord | null>(null)
+  const [claimLoading, setClaimLoading] = useState(false)
+  const [claimFormOpen, setClaimFormOpen] = useState(false)
+
   useEffect(() => {
     if (!id) return
     let active = true
@@ -84,6 +109,29 @@ export function ItemDetails() {
       active = false
     }
   }, [id])
+
+  // If I am a signed-in non-owner looking at a found item, check whether
+  // I already claimed it so the box below shows my claim status instead
+  // of a fresh form.
+  useEffect(() => {
+    if (!user || !item || user.id === item.user_id || item.report_type !== 'found') {
+      return
+    }
+    let active = true
+    setClaimLoading(true)
+    getMyClaimForItem(user.id, item.id)
+      .then((claim) => {
+        if (!active) return
+        setMyClaim(claim)
+        setClaimLoading(false)
+      })
+      .catch(() => {
+        if (active) setClaimLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [user, item])
 
   if (loading) {
     return (
@@ -251,23 +299,90 @@ export function ItemDetails() {
           ) : !isLost && item.status === 'active' ? (
             user ? (
               <div className="mt-6 rounded-2xl bg-amber/10 p-5">
-                <p className="flex items-start gap-2 text-sm font-semibold text-navy">
-                  <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                  Think this item is yours?
-                </p>
-                <p className="mt-1.5 text-sm leading-6 text-slate-text/85">
-                  In the next phase (Phase 5) you will be able to submit a
-                  claim for this item with private proof of ownership,
-                  which an admin will verify. Claim submission is not open
-                  yet — please check back once Phase 5 launches.
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-navy">
+                    <HandHeart className="h-4 w-4 shrink-0 text-amber-600" />
+                    Think this item is yours?
+                  </p>
+                  {myClaim && <ClaimStatusBadge status={myClaim.status} />}
+                </div>
+
+                {claimLoading ? (
+                  <p className="mt-2 text-sm text-slate-text/75">
+                    Checking your claims for this item…
+                  </p>
+                ) : myClaim ? (
+                  <>
+                    <p className="mt-1.5 text-sm leading-6 text-slate-text/85">
+                      {CLAIM_GUIDANCE[myClaim.status]}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-text/65">
+                      Claim submitted {formatDateTime(myClaim.created_at)} ·
+                      Track it any time in{' '}
+                      <Link
+                        to="/my-claims"
+                        className="font-semibold text-teal-dark hover:text-teal"
+                      >
+                        My Claims
+                      </Link>
+                      .
+                    </p>
+                    {myClaim.status === 'rejected' &&
+                      (claimFormOpen ? (
+                        <div className="mt-4 rounded-xl bg-white/70 p-4">
+                          <ClaimForm
+                            itemId={item.id}
+                            onSuccess={(claim) => {
+                              setMyClaim(claim)
+                              setClaimFormOpen(false)
+                            }}
+                          />
+                        </div>
+                      ) : (
+                        <Button
+                          variant="amber"
+                          className="mt-3"
+                          onClick={() => setClaimFormOpen(true)}
+                        >
+                          Submit a new claim
+                        </Button>
+                      ))}
+                  </>
+                ) : claimFormOpen ? (
+                  <div className="mt-3">
+                    <ClaimForm
+                      itemId={item.id}
+                      onSuccess={(claim) => {
+                        setMyClaim(claim)
+                        setClaimFormOpen(false)
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <p className="mt-1.5 text-sm leading-6 text-slate-text/85">
+                      Submit a claim with private proof of ownership. An
+                      admin reviews every claim — the person who found this
+                      item can see your claim but cannot approve or reject
+                      it.
+                    </p>
+                    <Button
+                      variant="amber"
+                      className="mt-3"
+                      onClick={() => setClaimFormOpen(true)}
+                    >
+                      <HandHeart className="h-4 w-4" />
+                      Submit a Claim
+                    </Button>
+                  </>
+                )}
               </div>
             ) : (
               <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-amber/10 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="flex items-start gap-2 text-sm font-medium text-navy">
                   <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                  Think this item is yours? Log in to submit a claim once
-                  claims open in Phase 5.
+                  Think this item is yours? Log in to submit a claim with
+                  your private proof of ownership.
                 </p>
                 <Link
                   to="/login"

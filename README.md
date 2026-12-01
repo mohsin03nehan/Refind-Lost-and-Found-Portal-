@@ -89,6 +89,13 @@ The full database is defined in SQL files under `supabase/migrations/`:
 - Item photos upload to the `item-images` Storage bucket inside the uploader's own folder; owners can mark their reports returned/resolved, reopen them, or delete them from **My Reports** (RLS enforces ownership in the database).
 - **Private details stay private:** public queries select an explicit safe column list from `item_reports` only. `item_private_details` is written once at report creation (for the owner) and is *never* queried by any public page — browse, search, details and reporter info can never leak identifying details, phone numbers or emails.
 
+### Claims & notifications (Phase 5)
+
+- **Claims** (`src/services/claimService.ts`): on a found item's detail page, a signed-in non-owner can submit a claim with a reason and **private proof of ownership**. Claims are operated by an **admin only** (decision D5) — finders and claimants can view claim status in **My Claims** but there is no approve/reject control for them anywhere in the UI, and RLS refuses status changes from non-admins in the database. One pending claim per person per item is enforced by a partial unique index; claiming your own item is refused by RLS.
+- **Private proof stays private:** the claim's `private_verification_details` are written once by the claim form and are *never selected back* by any Phase 5 list or page — the admin reads them in the Phase 6 review screen.
+- **Notifications** (`src/services/notificationService.ts` + `src/hooks/useNotifications.ts`): notifications are created **only by the database triggers** (claim submitted → admins + item reporter; claim decided → claimant; report status changed by someone else → owner), so they can never be forged or skipped by the frontend. The Notifications page, the navbar bell and the dashboard sidebar show the live unread count, and **Supabase Realtime** delivers new notifications without a page reload.
+- **User Dashboard** (`src/pages/user/Dashboard.tsx`): lost / found / active / resolved-or-returned report counts and pending / approved claim counts are all real `count` queries against Supabase — nothing is hardcoded — alongside recent reports, recent claims and recent notifications.
+
 Settled project decisions:
 
 - **Email confirmation is OFF** during development/testing (Supabase → Authentication settings), so test accounts work instantly. It can be switched ON later from the dashboard with no code change.
@@ -117,14 +124,21 @@ Settled project decisions:
     │                           # ItemPrivateDetails, Claim, Notification
     ├── context/
     │   └── AuthContext.tsx     # session, profile, role, signOut
+    ├── hooks/
+    │   └── useNotifications.ts # notification list + unread count + Realtime
     ├── services/
     │   ├── authService.ts      # sign up / in / out, password reset + update
     │   ├── profileService.ts   # profile read/update, avatar upload
-    │   └── itemService.ts      # reports CRUD, browse/search, image upload
+    │   ├── itemService.ts      # reports CRUD, browse/search, image upload
+    │   ├── claimService.ts     # claim submit (admin-only decisions), my claims
+    │   └── notificationService.ts # notifications read/mark-read + Realtime sub
     ├── components/
     │   ├── layout/   # Navbar, Footer, PublicLayout, DashboardLayout, AdminLayout
     │   ├── auth/     # AuthCard + shared form banners/fields for auth pages
     │   ├── items/    # ItemCard, ItemFilters, ImageUploader, ReportItemForm
+    │   ├── claims/   # ClaimForm (private proof entry — admin decides, D5)
+    │   ├── notifications/ # NotificationItem (icon per type, mark-read + open item)
+    │   ├── dashboard/ # StatCard for the user dashboard counts
     │   └── ui/       # Button, Spinner, EmptyState, StatusBadge, PlaceholderPage
     ├── pages/
     │   ├── public/   # Home, BrowseItems, LostItems, FoundItems, ItemDetails
@@ -156,7 +170,7 @@ Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repo
 | 2 | Supabase database — SQL migrations, RLS, storage, seed categories | ✅ Done — SQL run in the Supabase project (see Database setup above) |
 | 3 | Authentication + user profile — real sign up / login / logout / forgot + reset password, profile settings with avatar upload | ✅ Done |
 | 4 | Item reports — report lost/found, browse, search/filter, item details | ✅ Done |
-| 5 | Claims + notifications (Realtime) + user dashboard | ⏳ Pending |
+| 5 | Claims + notifications (Realtime) + user dashboard | ✅ Done |
 | 6 | Admin dashboard — users, reports, claims | ⏳ Pending |
 | 7 | Testing (full journey + cross-user privacy checks) and polish | ⏳ Pending |
 | 8 | Vercel deployment + final documentation | ⏳ Pending |

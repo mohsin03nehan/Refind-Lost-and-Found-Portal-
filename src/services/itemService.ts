@@ -306,6 +306,49 @@ export async function updateMyReportStatus(
   }
 }
 
+export interface MyReportCounts {
+  total: number
+  lost: number
+  found: number
+  active: number
+  /** resolved + returned combined. */
+  resolvedOrReturned: number
+}
+
+async function countMyReportsWhere(
+  userId: string,
+  apply?: (query: ReturnType<typeof baseMyReportsCountQuery>) => unknown,
+): Promise<number> {
+  let query = baseMyReportsCountQuery(userId)
+  if (apply) query = apply(query) as typeof query
+  const { count, error } = await query
+  if (error) throw new Error('Could not count your reports. Please try again.')
+  return count ?? 0
+}
+
+function baseMyReportsCountQuery(userId: string) {
+  return supabase
+    .from('item_reports')
+    .select('*', { count: 'exact', head: true })
+    .eq('user_id', userId)
+}
+
+/** Real report counts for the user dashboard — always queried live. */
+export async function getMyReportCounts(
+  userId: string,
+): Promise<MyReportCounts> {
+  const [total, lost, found, active, resolvedOrReturned] = await Promise.all([
+    countMyReportsWhere(userId),
+    countMyReportsWhere(userId, (q) => q.eq('report_type', 'lost')),
+    countMyReportsWhere(userId, (q) => q.eq('report_type', 'found')),
+    countMyReportsWhere(userId, (q) => q.eq('status', 'active')),
+    countMyReportsWhere(userId, (q) =>
+      q.in('status', ['resolved', 'returned']),
+    ),
+  ])
+  return { total, lost, found, active, resolvedOrReturned }
+}
+
 /**
  * Delete one of the signed-in user's own reports (RLS enforces
  * ownership). Also makes a best-effort attempt to remove the report's

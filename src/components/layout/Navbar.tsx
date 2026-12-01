@@ -1,7 +1,8 @@
-import { LogOut, Menu, SearchCheck, X } from 'lucide-react'
+import { Bell, LogOut, Menu, SearchCheck, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import { useNotifications } from '../../hooks/useNotifications'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
@@ -11,6 +12,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const { user, profile, isAdmin, signOut } = useAuth()
+  const { unreadCount } = useNotifications()
   const navigate = useNavigate()
 
   const displayName = profile?.full_name ?? user?.email ?? ''
@@ -55,6 +57,23 @@ export function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           {user ? (
             <>
+              <Link
+                to="/notifications"
+                className="relative flex h-10 w-10 items-center justify-center rounded-xl text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                aria-label={
+                  unreadCount > 0
+                    ? `Notifications, ${unreadCount} unread`
+                    : 'Notifications'
+                }
+                title="Notifications"
+              >
+                <Bell className="h-5 w-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber px-1 text-[10px] font-bold text-navy-dark">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                )}
+              </Link>
               <Link
                 to="/profile"
                 className="flex items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/10"
@@ -117,6 +136,16 @@ export function Navbar() {
             <NavLink to="/found" className={linkClass} onClick={() => setOpen(false)}>Found Items</NavLink>
             {user && (
               <NavLink to="/dashboard" className={linkClass} onClick={() => setOpen(false)}>Dashboard</NavLink>
+            )}
+            {user && (
+              <NavLink to="/notifications" className={linkClass} onClick={() => setOpen(false)}>
+                Notifications
+                {unreadCount > 0 && (
+                  <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber px-1.5 text-[11px] font-bold text-navy-dark">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                )}
+              </NavLink>
             )}
             {isAdmin && (
               <NavLink to="/admin" className={linkClass} onClick={() => setOpen(false)}>Admin</NavLink>

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import { useNotifications } from '../../hooks/useNotifications'
 
 const links = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -30,6 +31,9 @@ const itemClass = ({ isActive }: { isActive: boolean }) =>
 
 export function DashboardLayout() {
   const { profile, user } = useAuth()
+  // The dashboard pages have no Navbar, so the unread badge lives here
+  // too — same useNotifications hook, same live count.
+  const { unreadCount } = useNotifications()
 
   return (
     <div className="flex min-h-screen flex-col bg-offwhite lg:flex-row">
@@ -60,6 +64,11 @@ export function DashboardLayout() {
             <NavLink key={to} to={to} className={itemClass}>
               <Icon className="h-4 w-4 shrink-0" />
               <span className="whitespace-nowrap">{label}</span>
+              {to === '/notifications' && unreadCount > 0 && (
+                <span className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber px-1.5 text-[11px] font-bold text-navy-dark">
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
