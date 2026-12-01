@@ -58,6 +58,7 @@ export function ImageUploader({ file, onChange, error }: ImageUploaderProps) {
         type="file"
         accept="image/*"
         className="hidden"
+        aria-label="Upload an item photo"
         onChange={handlePick}
       />
       {file && previewUrl ? (

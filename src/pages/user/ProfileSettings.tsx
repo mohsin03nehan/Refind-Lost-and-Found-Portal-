@@ -188,6 +188,7 @@ export function ProfileSettings() {
               type="file"
               accept="image/*"
               className="hidden"
+              aria-label="Upload a profile photo"
               onChange={handleAvatarChange}
             />
             <button

@@ -65,6 +65,7 @@ The full database is defined in SQL files under `supabase/migrations/`:
 | `004_storage.sql` | Storage buckets (`item-images`, `avatars`) + storage policies |
 | `005_notifications_triggers.sql` | Notification triggers (claims + report status changes) + Realtime publication |
 | `006_seed_categories.sql` | The 9 item categories |
+| `007_suspension_enforcement.sql` | Phase 7: makes `is_suspended` real — suspended non-admin users can no longer create content (see the Migration 007 note below) |
 
 **To create the database:**
 
@@ -74,6 +75,8 @@ The full database is defined in SQL files under `supabase/migrations/`:
 4. Nothing else to create by hand: the storage buckets `item-images` and `avatars` are created by `004_storage.sql`, and the categories are seeded by `006_seed_categories.sql`.
 
 > Status: the Phase 2 SQL is **written** (this repository). It becomes live as soon as it is run in the Supabase project with the steps above — running it is a one-time, one-paste step.
+
+> **Migration 007 (Phase 7) — run this too:** after the Phase 2 setup above, run **`supabase/migrations/007_suspension_enforcement.sql`** in the SQL Editor (a single-paste copy, `ReFind-Phase7-Migration007.sql`, is kept with the project files). It makes account suspension enforceable: a suspended non-admin user can no longer post reports, edit their reports, add private details, submit claims, or upload files — while login, reading, their existing content, and all admin access stay untouched. It is idempotent and safe to re-run.
 
 ### Authentication notes (Phase 3)
 
@@ -115,6 +118,10 @@ That one line is the *only* way to become an admin. It works from the SQL editor
 - **Manage Reports** — moderate *every* report, including `removed` ones the public can no longer see: move a report to any lifecycle status (Active / Claimed / Resolved / Returned / Removed) or delete it permanently (deleting also removes its claims and private identifying details by cascade). Status changes notify the reporter automatically via the database trigger.
 - **Manage Claims** — the claim desk (decision D5: **admins are the only people who can operate claims** — finders and claimants can view status but can never approve or reject). Each claim shows the item, claimant, finder, reason and — inside an expandable, clearly marked review section — the claimant's **private verification details**, which are rendered *only* on this screen. **Approve** marks the item as Claimed; **Mark completed** (after handover) marks the claim Completed and the item Returned; **Reject** leaves the item active. Claimants and finders are notified automatically on every decision.
 
+### Testing (Phase 7)
+
+The full test report lives in **[docs/TESTING.md](./docs/TESTING.md)**: test cases and observed results for the database/RLS rules, authentication, item reports, claims, notifications, the admin flows, and a frontend quality sweep (build, lint, all-routes check, form labels, responsive layout). Highlights: private identifying details are invisible to anonymous visitors and other users; role self-escalation, self-approval of claims, and cross-user edits/deletes are all refused by the database; and the complete lifecycle — report → claim → admin approval → item claimed → handover → item returned — was verified end-to-end on the live project, with the right notifications delivered at each step. Known limitations (including migration 007 pending live application) are listed honestly in the report.
+
 Settled project decisions:
 
 - **Email confirmation is OFF** during development/testing (Supabase → Authentication settings), so test accounts work instantly. It can be switched ON later from the dashboard with no code change.
@@ -129,7 +136,9 @@ Settled project decisions:
 ├── public/
 ├── supabase/migrations/    # Phase 2 SQL: 001 schema, 002 profile triggers,
 │                           # 003 RLS policies, 004 storage, 005 notification
-│                           # triggers, 006 seed categories
+│                           # triggers, 006 seed categories; 007 suspension
+│                           # enforcement (Phase 7)
+├── docs/TESTING.md         # Phase 7 test report (cases + live results)
 └── src/
     ├── main.tsx
     ├── App.tsx             # router + route guards
@@ -193,7 +202,7 @@ Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repo
 | 4 | Item reports — report lost/found, browse, search/filter, item details | ✅ Done |
 | 5 | Claims + notifications (Realtime) + user dashboard | ✅ Done |
 | 6 | Admin dashboard — users, reports, claims | ✅ Done |
-| 7 | Testing (full journey + cross-user privacy checks) and polish | ⏳ Pending |
+| 7 | Testing (full journey + cross-user privacy checks) and polish | ✅ Done — quality sweep, test report (docs/TESTING.md), migration 007 applied live; consolidated regression 15/15 passed incl. the suspension cycle |
 | 8 | Vercel deployment + final documentation | ⏳ Pending |
 
 ## License

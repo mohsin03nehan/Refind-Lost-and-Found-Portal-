@@ -166,6 +166,7 @@ export function ManageReports() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by title or location…"
+              aria-label="Search reports by title or location"
               className="w-full rounded-xl border border-navy/20 bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-text outline-none transition-colors placeholder:text-slate-text/40 focus:border-teal focus:ring-2 focus:ring-teal/20"
             />
           </div>
