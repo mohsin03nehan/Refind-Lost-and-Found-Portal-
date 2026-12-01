@@ -187,9 +187,41 @@ Settled project decisions:
 - Inter for body text, Poppins for headings; rounded cards, subtle shadows, responsive layouts for desktop, tablet and mobile
 - No fake data and no invented statistics anywhere — homepage counts and listings will always come from real database records, with honest empty states until then
 
-## Deployment
+## Deployment (Phase 8)
 
-Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repository in Vercel, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables there, and add the Vercel domain to the Supabase Auth redirect URLs.
+Live app: _deployment in progress — URL will be added here_
+
+The frontend is hosted on **Vercel**, connected to this GitHub repository. The repo root contains a `vercel.json` (Vite framework, `npm run build`, output `dist`, SPA rewrite of all routes to `index.html`), so the import needs almost no manual settings.
+
+### Deploy steps (project owner)
+
+1. Go to [vercel.com](https://vercel.com) and choose **Continue with GitHub**.
+2. **Add New… → Project** and import **`Refind-Lost-and-Found-Portal-`**.
+3. Confirm the build settings (all come from `vercel.json`): Framework preset **Vite** (auto-detected), Root Directory `./` (repo root), Build Command `npm run build`, Output Directory `dist`.
+4. Add the **Environment Variables** (Production):
+   - `VITE_SUPABASE_URL` = your Supabase **Project URL**
+   - `VITE_SUPABASE_ANON_KEY` = your Supabase **publishable key**
+
+   Both values are in Supabase under **Project Settings → API**. ⚠️ **Use the PUBLISHABLE / anon key only — NEVER the `service_role` key.** The publishable key is safe in the frontend because Row Level Security protects every table; the `service_role` key bypasses all security and must never leave the Supabase dashboard.
+5. Click **Deploy** and copy the production URL when the build finishes.
+
+### After deploying — Supabase redirect URLs
+
+So that password-reset and email links land on the deployed app, go to Supabase → **Authentication → URL Configuration**:
+
+- Set **Site URL** to your Vercel production URL.
+- Under **Redirect URLs**, add `https://<your-vercel-domain>/**`.
+- Keep the existing `localhost` entries — they are still used for local development.
+
+### Post-deploy checklist
+
+- [ ] Open the live URL — homepage loads with real data
+- [ ] Sign up a test account on the live site
+- [ ] Report a lost or found item
+- [ ] Submit a claim from a second account
+- [ ] Approve the claim as admin and confirm the item status + notifications update
+
+> **Auto-deploy:** every push to `main` on GitHub automatically triggers a new Vercel deployment — no manual redeploy needed.
 
 ## Development Roadmap / Status
 
@@ -203,7 +235,7 @@ Frontend hosting on **Vercel** is set up in **Phase 8**: import this GitHub repo
 | 5 | Claims + notifications (Realtime) + user dashboard | ✅ Done |
 | 6 | Admin dashboard — users, reports, claims | ✅ Done |
 | 7 | Testing (full journey + cross-user privacy checks) and polish | ✅ Done — quality sweep, test report (docs/TESTING.md), migration 007 applied live; consolidated regression 15/15 passed incl. the suspension cycle |
-| 8 | Vercel deployment + final documentation | ⏳ Pending |
+| 8 | Vercel deployment + final documentation | 🔄 In progress — vercel.json + deployment guide ready; awaiting the owner's Vercel import |
 
 ## License
 
