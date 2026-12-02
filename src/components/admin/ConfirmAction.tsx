@@ -8,7 +8,7 @@ const toneClasses: Record<Tone, string> = {
   amber: 'bg-amber text-navy-dark hover:bg-amber/90',
   danger: 'bg-red-600 text-white hover:bg-red-700',
   outline:
-    'border border-navy/25 bg-white text-navy hover:border-navy hover:bg-navy/5',
+    'border border-navy/25 dark:border-white/25 bg-white dark:bg-slate-900 text-navy dark:text-slate-100 hover:border-navy dark:hover:border-slate-100 hover:bg-navy/5 dark:hover:bg-white/5',
 }
 
 const base =

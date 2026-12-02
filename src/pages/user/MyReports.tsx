@@ -157,7 +157,7 @@ export function MyReports() {
               return (
                 <li
                   key={report.id}
-                  className="rounded-2xl border border-navy/10 bg-white p-4 shadow-sm sm:p-5"
+                  className="rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5"
                 >
                   <div className="flex gap-4">
                     {report.image_url ? (
@@ -167,7 +167,7 @@ export function MyReports() {
                         className="hidden h-20 w-20 shrink-0 rounded-xl object-cover sm:block"
                       />
                     ) : (
-                      <span className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-slate-text/40 sm:flex">
+                      <span className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-navy/5 dark:bg-white/5 text-slate-text/40 sm:flex">
                         <ImageOff className="h-6 w-6" />
                       </span>
                     )}
@@ -183,7 +183,7 @@ export function MyReports() {
                       </div>
                       <Link
                         to={`/items/${report.id}`}
-                        className="mt-1.5 block truncate text-base font-semibold text-navy hover:text-teal-dark"
+                        className="mt-1.5 block truncate text-base font-semibold text-navy dark:text-slate-100 hover:text-teal-dark dark:hover:text-teal"
                       >
                         {report.title}
                       </Link>
@@ -202,7 +202,7 @@ export function MyReports() {
                   </div>
 
                   {report.status === 'removed' && (
-                    <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                    <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:bg-red-950/50 dark:text-red-200">
                       This report was removed by an administrator and is no
                       longer public. You can delete it, but it cannot be
                       reopened.
@@ -210,8 +210,8 @@ export function MyReports() {
                   )}
 
                   {confirmingDelete ? (
-                    <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-red-50 px-3.5 py-3">
-                      <p className="text-sm font-medium text-red-700">
+                    <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-red-50 px-3.5 py-3 dark:bg-red-950/50">
+                      <p className="text-sm font-medium text-red-700 dark:text-red-200">
                         Delete this report permanently?
                       </p>
                       <span className="flex gap-2">
@@ -227,7 +227,7 @@ export function MyReports() {
                           type="button"
                           disabled={busy}
                           onClick={() => setConfirmDeleteId(null)}
-                          className="rounded-lg border border-navy/20 bg-white px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:bg-navy/5 disabled:opacity-60"
+                          className="rounded-lg border border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-navy dark:text-slate-100 transition-colors hover:bg-navy/5 dark:hover:bg-white/5 disabled:opacity-60"
                         >
                           Cancel
                         </button>
@@ -237,7 +237,7 @@ export function MyReports() {
                     <div className="mt-4 flex flex-wrap gap-2">
                       <Link
                         to={`/items/${report.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-navy/20 bg-white px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:bg-navy/5"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-navy dark:text-slate-100 transition-colors hover:bg-navy/5 dark:hover:bg-white/5"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         View
@@ -289,7 +289,7 @@ export function MyReports() {
                               `"${report.title}" is active again.`,
                             )
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-teal px-3 py-1.5 text-xs font-semibold text-teal-dark transition-colors hover:bg-teal/10 disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-teal px-3 py-1.5 text-xs font-semibold text-teal-dark dark:text-teal transition-colors hover:bg-teal/10 disabled:opacity-60"
                         >
                           <RotateCcw className="h-3.5 w-3.5" />
                           Reopen
@@ -299,7 +299,7 @@ export function MyReports() {
                         type="button"
                         disabled={busy}
                         onClick={() => setConfirmDeleteId(report.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60 dark:border-red-900/60 dark:text-red-300 dark:hover:bg-red-950/50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Delete

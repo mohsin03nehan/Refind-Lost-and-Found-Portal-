@@ -260,7 +260,7 @@ export function BrowseItems({ forcedType }: BrowseItemsProps) {
       </div>
 
       {!forcedType && (
-        <div className="mb-5 inline-flex rounded-xl border border-navy/15 bg-white p-1">
+        <div className="mb-5 inline-flex rounded-xl border border-navy/15 dark:border-white/10 bg-white dark:bg-slate-900 p-1">
           {tabs.map((tab) => {
             const isActive = (typeParam ?? null) === tab.key
             return (
@@ -271,7 +271,7 @@ export function BrowseItems({ forcedType }: BrowseItemsProps) {
                 className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
                   isActive
                     ? 'bg-navy text-white'
-                    : 'text-slate-text hover:bg-navy/5 hover:text-navy'
+                    : 'text-slate-text hover:bg-navy/5 dark:hover:bg-white/5 hover:text-navy dark:hover:text-slate-100'
                 }`}
               >
                 {tab.label}

@@ -159,7 +159,7 @@ export function ProfileSettings() {
         Your public reports only ever show your name. Your email and phone stay private.
       </p>
 
-      <div className="mt-6 rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
+      <div className="mt-6 rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-6 shadow-sm sm:p-8">
         {/* Avatar */}
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <div className="relative">
@@ -167,7 +167,7 @@ export function ProfileSettings() {
               <img
                 src={avatarSrc}
                 alt={`${displayName}'s profile picture`}
-                className="h-20 w-20 rounded-full border border-navy/10 object-cover"
+                className="h-20 w-20 rounded-full border border-navy/10 dark:border-white/10 object-cover"
               />
             ) : (
               <span className="flex h-20 w-20 items-center justify-center rounded-full bg-navy font-heading text-xl font-bold text-white">
@@ -181,7 +181,7 @@ export function ProfileSettings() {
             )}
           </div>
           <div>
-            <p className="font-heading text-lg font-semibold text-navy">{displayName}</p>
+            <p className="font-heading text-lg font-semibold text-navy dark:text-slate-100">{displayName}</p>
             <p className="text-sm text-slate-text/70">{profile?.email ?? user?.email ?? ''}</p>
             <input
               ref={fileInputRef}
@@ -195,7 +195,7 @@ export function ProfileSettings() {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploadingAvatar}
-              className="mt-2.5 inline-flex items-center gap-2 rounded-xl border border-navy/25 bg-white px-3.5 py-2 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2.5 inline-flex items-center gap-2 rounded-xl border border-navy/25 dark:border-white/25 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-semibold text-navy dark:text-slate-100 transition-colors hover:border-navy dark:hover:border-slate-100 hover:bg-navy/5 dark:hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Camera className="h-4 w-4" />
               {uploadingAvatar ? 'Uploading…' : 'Change profile picture'}
@@ -205,7 +205,7 @@ export function ProfileSettings() {
           </div>
         </div>
 
-        <hr className="my-6 border-navy/10" />
+        <hr className="my-6 border-navy/10 dark:border-white/10" />
 
         <SuccessBanner message={success} />
         <ErrorBanner message={formError} />
@@ -231,7 +231,7 @@ export function ProfileSettings() {
               value={profile?.email ?? user?.email ?? ''}
               readOnly
               disabled
-              className="w-full cursor-not-allowed rounded-xl border border-navy/15 bg-offwhite px-3.5 py-2.5 text-sm text-slate-text/70"
+              className="w-full cursor-not-allowed rounded-xl border border-navy/15 dark:border-white/10 bg-offwhite px-3.5 py-2.5 text-sm text-slate-text/70"
             />
             <p className="mt-1.5 text-xs text-slate-text/55">
               Your email is your login and can't be changed here.

@@ -1,11 +1,12 @@
 import {
   ClipboardList,
   LayoutDashboard,
-  SearchCheck,
   ShieldCheck,
   UsersRound,
 } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Logo } from '../ui/Logo'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 const links = [
   { to: '/admin', label: 'Admin Dashboard', icon: LayoutDashboard, end: true },
@@ -26,20 +27,18 @@ export function AdminLayout() {
     <div className="flex min-h-screen flex-col bg-offwhite lg:flex-row">
       <aside className="w-full shrink-0 bg-navy lg:min-h-screen lg:w-64">
         <div className="flex items-center justify-between px-4 py-4 lg:px-5">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal">
-              <SearchCheck className="h-5 w-5 text-white" />
-            </span>
-            <span className="font-heading text-lg font-bold text-white">
-              Re<span className="text-teal">Find</span>
-              <span className="ml-2 rounded-full bg-amber px-2 py-0.5 align-middle text-[11px] font-bold uppercase tracking-wide text-navy-dark">
-                Admin
-              </span>
+          <Link to="/" className="flex items-center gap-2" aria-label="ReFind home">
+            <Logo tone="light" textClassName="text-lg" />
+            <span className="rounded-full bg-amber px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-navy-dark">
+              Admin
             </span>
           </Link>
-          <Link to="/dashboard" className="text-xs font-medium text-white/70 hover:text-white lg:hidden">
-            Exit admin
-          </Link>
+          <div className="flex items-center gap-1">
+            <ThemeToggle tone="light" />
+            <Link to="/dashboard" className="text-xs font-medium text-white/70 hover:text-white lg:hidden">
+              Exit admin
+            </Link>
+          </div>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-4 lg:flex-col lg:overflow-visible">
           {links.map(({ to, label, icon: Icon, end }) => (

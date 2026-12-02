@@ -14,8 +14,8 @@ const TYPE_META: Record<NotificationType, { icon: LucideIcon; chipClass: string 
   claim_submitted: { icon: HandHeart, chipClass: 'bg-amber/15 text-amber-600' },
   claim_approved: { icon: CheckCircle2, chipClass: 'bg-success-light text-success-dark' },
   claim_rejected: { icon: XCircle, chipClass: 'bg-red-100 text-red-700' },
-  report_status: { icon: RefreshCw, chipClass: 'bg-teal/10 text-teal-dark' },
-  admin_action: { icon: ShieldCheck, chipClass: 'bg-navy/10 text-navy' },
+  report_status: { icon: RefreshCw, chipClass: 'bg-teal/10 text-teal-dark dark:text-teal' },
+  admin_action: { icon: ShieldCheck, chipClass: 'bg-navy/10 text-navy dark:text-slate-100' },
 }
 
 interface NotificationItemProps {
@@ -49,7 +49,7 @@ export function NotificationItem({
       onClick={handleClick}
       className={`flex w-full items-start gap-3.5 rounded-2xl border px-4 py-3.5 text-left shadow-sm transition-colors ${
         notification.is_read
-          ? 'border-navy/10 bg-white hover:bg-navy/[0.02]'
+          ? 'border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 hover:bg-navy/[0.02]'
           : 'border-teal/30 bg-teal/[0.06] hover:bg-teal/10'
       }`}
     >
@@ -60,7 +60,7 @@ export function NotificationItem({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-start justify-between gap-3">
-          <span className="text-sm font-semibold text-navy">
+          <span className="text-sm font-semibold text-navy dark:text-slate-100">
             {notification.title}
           </span>
           <span

@@ -62,7 +62,7 @@ export function ImageUploader({ file, onChange, error }: ImageUploaderProps) {
         onChange={handlePick}
       />
       {file && previewUrl ? (
-        <div className="relative overflow-hidden rounded-xl border border-navy/15">
+        <div className="relative overflow-hidden rounded-xl border border-navy/15 dark:border-white/10">
           <img
             src={previewUrl}
             alt="Selected item"
@@ -76,7 +76,7 @@ export function ImageUploader({ file, onChange, error }: ImageUploaderProps) {
             <X className="h-3.5 w-3.5" />
             Remove photo
           </button>
-          <p className="bg-white px-3 py-2 text-xs text-slate-text/70">
+          <p className="bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-text/70">
             {file.name}
           </p>
         </div>
@@ -84,10 +84,10 @@ export function ImageUploader({ file, onChange, error }: ImageUploaderProps) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-navy/25 bg-offwhite px-4 py-8 text-center transition-colors hover:border-teal hover:bg-teal/5"
+          className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-navy/25 dark:border-white/25 bg-offwhite px-4 py-8 text-center transition-colors hover:border-teal hover:bg-teal/5"
         >
           <ImagePlus className="h-7 w-7 text-teal" />
-          <span className="text-sm font-medium text-navy">
+          <span className="text-sm font-medium text-navy dark:text-slate-100">
             Add a photo of the item (optional)
           </span>
           <span className="text-xs text-slate-text/60">

@@ -6,10 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="ReFind is a cloud-based lost and found portal for the Islamia University Bahawalpur community — report lost or found items, search reports, and recover your belongings through a secure, admin-verified claim process."
+      content="ReFind is a cloud-based lost and found portal — report lost or found items, search reports, and recover your belongings through a secure, admin-verified claim process."
     />
     <meta name="theme-color" content="#172B4D" />
-    <title>ReFind — Lost Something? ReFind It!</title>
+    <title>Refind - Lost and Found Portal</title>
+    <script>
+      // Apply the saved (or system) theme before first paint so dark
+      // mode never flashes light. Key matches ThemeToggle.tsx.
+      (function () {
+        try {
+          var stored = localStorage.getItem('refind-theme')
+          if (
+            stored === 'dark' ||
+            (!stored &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          ) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {
+          /* storage unavailable — stay in light mode */
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

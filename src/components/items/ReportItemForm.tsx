@@ -244,7 +244,7 @@ export function ReportItemForm({ reportType }: ReportItemFormProps) {
             className={inputClass(false)}
           />
           <p className="mt-2 flex items-start gap-2 text-xs leading-5 text-slate-text/70">
-            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-dark" />
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-dark dark:text-teal" />
             Private — only you and the admin can see this. It is stored in a
             separate private table and is never shown on public pages. It
             helps the admin verify real ownership claims.

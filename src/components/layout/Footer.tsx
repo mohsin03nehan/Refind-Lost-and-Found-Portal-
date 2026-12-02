@@ -1,19 +1,12 @@
-import { SearchCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Logo } from '../ui/Logo'
 
 export function Footer() {
   return (
     <footer className="bg-navy text-white">
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal">
-              <SearchCheck className="h-5 w-5 text-white" />
-            </span>
-            <span className="font-heading text-xl font-bold">
-              Re<span className="text-teal">Find</span>
-            </span>
-          </div>
+          <Logo tone="light" />
           <p className="mt-3 text-sm leading-6 text-white/70">
             A cloud-based lost and found portal. Lost something? Report it,
             search for it, and recover it safely.
@@ -41,9 +34,9 @@ export function Footer() {
         <div>
           <h4 className="text-sm font-semibold uppercase tracking-wide text-white">About</h4>
           <p className="mt-3 text-sm leading-6 text-white/70">
-            ReFind is a 7th-semester Software Engineering project for the
-            Cloud Computing subject at Islamia University Bahawalpur (IUB),
-            built with React and Supabase.
+            ReFind helps the campus community report lost and found items
+            and recover them through a secure, admin-verified claim
+            process.
           </p>
         </div>
       </div>

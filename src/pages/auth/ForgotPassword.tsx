@@ -89,7 +89,7 @@ export function ForgotPassword() {
       )}
       <p className="mt-5 text-center text-sm text-slate-text/75">
         Remembered it?{' '}
-        <Link to="/login" className="font-semibold text-teal-dark hover:underline">
+        <Link to="/login" className="font-semibold text-teal-dark dark:text-teal hover:underline">
           Back to log in
         </Link>
       </p>

@@ -1,6 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
 
+/* Class-based dark mode (Tailwind v4): `dark:` utilities respond to a
+   `.dark` class on <html>, toggled by ThemeToggle and pre-applied by
+   the inline script in index.html. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-navy: #172b4d;
   --color-navy-dark: #10203a;
@@ -17,6 +22,17 @@
   --font-heading: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Dark-mode token overrides: utilities read these variables, so the
+   page background (offwhite) becomes deep navy and the body text
+   colour (slate-text) becomes a light slate — including every
+   opacity variant, which Tailwind derives via color-mix. Navy and
+   teal stay untouched so the brand identity holds in both modes. */
+.dark {
+  --color-offwhite: #0b1b33;
+  --color-slate-text: #cbd5e1;
+  color-scheme: dark;
+}
+
 body {
   @apply bg-offwhite font-sans text-slate-text antialiased;
 }
@@ -26,4 +42,16 @@ h2,
 h3,
 h4 {
   @apply font-heading text-navy;
+}
+
+/* Headings use navy in light mode (above); on dark surfaces they need
+   a light colour. The `.dark h*` selector outranks the plain element
+   rule by specificity. Headings that carry an explicit colour utility
+   (text-white in the hero/footer) resolve to a near-identical light
+   shade, so nothing visually changes there. */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4 {
+  color: #f1f5f9;
 }

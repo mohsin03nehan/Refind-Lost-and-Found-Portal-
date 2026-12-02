@@ -1,6 +1,8 @@
-import { Bell, LogOut, Menu, SearchCheck, X } from 'lucide-react'
+import { Bell, LogOut, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Logo } from '../ui/Logo'
+import { ThemeToggle } from '../ui/ThemeToggle'
 import { useAuth } from '../../context/AuthContext'
 import { useNotifications } from '../../hooks/useNotifications'
 
@@ -33,13 +35,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-navy shadow-md">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal">
-            <SearchCheck className="h-5 w-5 text-white" />
-          </span>
-          <span className="font-heading text-xl font-bold text-white">
-            Re<span className="text-teal">Find</span>
-          </span>
+        <Link to="/" onClick={() => setOpen(false)} aria-label="ReFind home">
+          <Logo tone="light" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -55,6 +52,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle tone="light" />
           {user ? (
             <>
               <Link
@@ -119,13 +117,16 @@ export function Navbar() {
           )}
         </div>
 
-        <button
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-white hover:bg-white/10 md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle tone="light" />
+          <button
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-white hover:bg-white/10"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       {open && (

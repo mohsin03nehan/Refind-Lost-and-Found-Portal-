@@ -42,7 +42,7 @@ export const REPORT_STATUS_META: Record<
   ReportStatus,
   { label: string; badgeClass: string }
 > = {
-  active: { label: 'Active', badgeClass: 'bg-teal/10 text-teal-dark' },
+  active: { label: 'Active', badgeClass: 'bg-teal/10 text-teal-dark dark:text-teal' },
   claimed: { label: 'Claimed', badgeClass: 'bg-amber/15 text-amber-600' },
   resolved: { label: 'Resolved', badgeClass: 'bg-success-light text-success-dark' },
   returned: { label: 'Returned', badgeClass: 'bg-success-light text-success-dark' },
@@ -57,5 +57,5 @@ export const CLAIM_STATUS_META: Record<
   pending: { label: 'Pending', badgeClass: 'bg-amber/15 text-amber-600' },
   approved: { label: 'Approved', badgeClass: 'bg-success-light text-success-dark' },
   rejected: { label: 'Rejected', badgeClass: 'bg-red-100 text-red-700' },
-  completed: { label: 'Completed', badgeClass: 'bg-navy/10 text-navy' },
+  completed: { label: 'Completed', badgeClass: 'bg-navy/10 text-navy dark:text-slate-100' },
 }

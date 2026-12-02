@@ -47,13 +47,13 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-navy">
-        <Icon className="h-5 w-5 text-teal-dark" />
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-navy dark:text-slate-100">
+        <Icon className="h-5 w-5 text-teal-dark dark:text-teal" />
         {title}
       </h2>
       <Link
         to={linkTo}
-        className="shrink-0 text-sm font-semibold text-teal-dark hover:text-teal"
+        className="shrink-0 text-sm font-semibold text-teal-dark dark:text-teal hover:text-teal"
       >
         {linkLabel}
       </Link>
@@ -120,7 +120,7 @@ export function AdminDashboard() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <h1 className="flex items-center gap-2.5 text-2xl font-bold sm:text-3xl">
-        <LayoutDashboard className="h-7 w-7 text-teal-dark" />
+        <LayoutDashboard className="h-7 w-7 text-teal-dark dark:text-teal" />
         Admin Dashboard
       </h1>
       <p className="mt-2 text-sm leading-6 text-slate-text/85 sm:text-base">
@@ -152,13 +152,13 @@ export function AdminDashboard() {
                 icon={UsersRound}
                 label="Total users"
                 value={stats?.totalUsers ?? 0}
-                chipClass="bg-navy/5 text-navy"
+                chipClass="bg-navy/5 dark:bg-white/5 text-navy dark:text-slate-100"
               />
               <StatCard
                 icon={ClipboardList}
                 label="Total reports"
                 value={stats?.totalReports ?? 0}
-                chipClass="bg-navy/5 text-navy"
+                chipClass="bg-navy/5 dark:bg-white/5 text-navy dark:text-slate-100"
               />
               <StatCard
                 icon={FileSearch}
@@ -170,13 +170,13 @@ export function AdminDashboard() {
                 icon={HandHeart}
                 label="Found reports"
                 value={stats?.foundReports ?? 0}
-                chipClass="bg-teal/10 text-teal-dark"
+                chipClass="bg-teal/10 text-teal-dark dark:text-teal"
               />
               <StatCard
                 icon={Activity}
                 label="Active reports"
                 value={stats?.activeReports ?? 0}
-                chipClass="bg-navy/5 text-navy"
+                chipClass="bg-navy/5 dark:bg-white/5 text-navy dark:text-slate-100"
               />
               <StatCard
                 icon={Hourglass}
@@ -217,17 +217,17 @@ export function AdminDashboard() {
                   {pendingClaims.map((claim) => (
                     <li
                       key={claim.id}
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm"
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 px-4 py-3.5 shadow-sm"
                     >
                       {claim.item ? (
                         <Link
                           to="/admin/claims"
-                          className="min-w-0 flex-1 truncate text-sm font-semibold text-navy hover:text-teal-dark"
+                          className="min-w-0 flex-1 truncate text-sm font-semibold text-navy dark:text-slate-100 hover:text-teal-dark dark:hover:text-teal"
                         >
                           {claim.item.title}
                         </Link>
                       ) : (
-                        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-navy">
+                        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-navy dark:text-slate-100">
                           Item no longer available
                         </span>
                       )}
@@ -264,12 +264,12 @@ export function AdminDashboard() {
                   {latestReports.map((report) => (
                     <li
                       key={report.id}
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm"
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 px-4 py-3.5 shadow-sm"
                     >
                       <ReportTypeBadge type={report.report_type} />
                       <Link
                         to="/admin/reports"
-                        className="min-w-0 flex-1 truncate text-sm font-semibold text-navy hover:text-teal-dark"
+                        className="min-w-0 flex-1 truncate text-sm font-semibold text-navy dark:text-slate-100 hover:text-teal-dark dark:hover:text-teal"
                       >
                         {report.title}
                       </Link>
@@ -305,7 +305,7 @@ export function AdminDashboard() {
                   {newestUsers.map((userRow) => (
                     <li
                       key={userRow.id}
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm"
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 px-4 py-3.5 shadow-sm"
                     >
                       {userRow.avatar_url ? (
                         <img
@@ -319,7 +319,7 @@ export function AdminDashboard() {
                         </span>
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-navy">
+                        <span className="block truncate text-sm font-semibold text-navy dark:text-slate-100">
                           {userRow.full_name}
                         </span>
                         <span className="block truncate text-xs text-slate-text/65">

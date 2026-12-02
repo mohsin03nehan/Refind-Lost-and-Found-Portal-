@@ -12,7 +12,7 @@ interface EmptyStateProps {
 /** Honest empty state — used instead of fake/sample data everywhere. */
 export function EmptyState({ icon: Icon = Inbox, title, message, children }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed border-navy/20 bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 px-6 py-12 text-center">
       <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-teal/10">
         <Icon className="h-6 w-6 text-teal" />
       </span>

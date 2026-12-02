@@ -108,12 +108,13 @@ export function Home() {
     <div>
       {/* Hero */}
       <section className="bg-navy">
-        <div className="mx-auto w-full max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-20">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-20">
           <p className="mb-4 inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal">
             Cloud-Based Lost &amp; Found Portal
           </p>
-          <h1 className="mx-auto max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl">
-            Lost Something? <span className="text-teal">ReFind It!</span>
+          <h1 className="mx-auto max-w-3xl text-balance text-center text-4xl font-bold leading-tight text-white sm:text-5xl">
+            Lost Something?{' '}
+            <span className="whitespace-nowrap text-teal">ReFind It!</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
             ReFind is one central place to report lost belongings, report items
@@ -121,7 +122,7 @@ export function Home() {
             through a secure, admin-verified claim process — no more notice
             boards and scattered posts.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
             <ButtonLink to="/report-lost" variant="amber" className="w-full px-6 py-3 text-base sm:w-auto">
               Report a Lost Item
             </ButtonLink>
@@ -133,7 +134,7 @@ export function Home() {
           {/* Search */}
           <form
             onSubmit={onSearch}
-            className="mx-auto mt-10 flex max-w-2xl flex-col gap-2 rounded-2xl bg-white p-2 shadow-lg sm:flex-row"
+            className="mx-auto mt-10 flex w-full max-w-2xl flex-col gap-2 rounded-2xl bg-white dark:bg-slate-900 p-2 shadow-lg sm:flex-row"
           >
             <label className="flex flex-1 items-center gap-2 px-3">
               <Search className="h-5 w-5 shrink-0 text-slate-text/50" />
@@ -142,12 +143,12 @@ export function Home() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search for an item — e.g. black wallet, keys, ID card…"
-                className="w-full bg-transparent py-2 text-sm text-navy outline-none placeholder:text-slate-text/50"
+                className="w-full bg-transparent py-2 text-sm text-navy dark:text-slate-100 outline-none placeholder:text-slate-text/50"
               />
             </label>
             <button
               type="submit"
-              className="rounded-xl bg-navy px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-light"
+              className="rounded-xl bg-navy px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-light dark:bg-teal dark:hover:bg-teal-dark"
             >
               Search
             </button>
@@ -166,7 +167,7 @@ export function Home() {
         </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+            <div key={title} className="rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-6 shadow-sm">
               <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-teal/10">
                 <Icon className="h-5 w-5 text-teal" />
               </span>
@@ -178,7 +179,7 @@ export function Home() {
       </section>
 
       {/* Categories */}
-      <section className="bg-white">
+      <section className="bg-white dark:bg-slate-900">
         <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6">
           <h2 className="text-center text-3xl font-bold">Browse by Category</h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-slate-text/80 sm:text-base">
@@ -189,10 +190,10 @@ export function Home() {
               <Link
                 key={slug}
                 to={categoryHref(name)}
-                className="group rounded-2xl border border-navy/10 bg-offwhite p-5 transition-colors hover:border-teal hover:bg-teal/5"
+                className="group rounded-2xl border border-navy/10 dark:border-white/10 bg-offwhite p-5 transition-colors hover:border-teal hover:bg-teal/5"
               >
-                <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/5 group-hover:bg-teal/10">
-                  <Icon className="h-5 w-5 text-navy group-hover:text-teal-dark" />
+                <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/5 dark:bg-white/5 group-hover:bg-teal/10">
+                  <Icon className="h-5 w-5 text-navy dark:text-slate-100 group-hover:text-teal-dark dark:group-hover:text-teal" />
                 </span>
                 <h3 className="text-sm font-semibold sm:text-base">{name}</h3>
                 <p className="mt-1 text-xs leading-5 text-slate-text/70 sm:text-sm">{blurb}</p>
@@ -211,7 +212,7 @@ export function Home() {
               The latest lost and found reports, straight from the ReFind database.
             </p>
           </div>
-          <Link to="/browse" className="text-sm font-semibold text-teal-dark hover:text-teal">
+          <Link to="/browse" className="text-sm font-semibold text-teal-dark dark:text-teal hover:text-teal">
             View all items →
           </Link>
         </div>

@@ -48,7 +48,7 @@ function ItemThumb({
       className="hidden h-16 w-16 shrink-0 rounded-xl object-cover sm:block"
     />
   ) : (
-    <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-slate-text/40 sm:flex">
+    <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-navy/5 dark:bg-white/5 text-slate-text/40 sm:flex">
       <ImageOff className="h-6 w-6" />
     </span>
   )
@@ -122,8 +122,8 @@ export function MyClaims() {
         ) : (
           <>
             {/* ------------------------------------------------ Claims I submitted */}
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-navy">
-              <FileCheck2 className="h-5 w-5 text-teal-dark" />
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-navy dark:text-slate-100">
+              <FileCheck2 className="h-5 w-5 text-teal-dark dark:text-teal" />
               Claims I submitted
               <span className="text-sm font-medium text-slate-text/60">
                 ({myClaims.length})
@@ -147,7 +147,7 @@ export function MyClaims() {
                 {myClaims.map((claim) => (
                   <li
                     key={claim.id}
-                    className="rounded-2xl border border-navy/10 bg-white p-4 shadow-sm sm:p-5"
+                    className="rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5"
                   >
                     <div className="flex gap-4">
                       <ItemThumb
@@ -164,12 +164,12 @@ export function MyClaims() {
                         {claim.item ? (
                           <Link
                             to={`/items/${claim.item.id}`}
-                            className="mt-1.5 block truncate text-base font-semibold text-navy hover:text-teal-dark"
+                            className="mt-1.5 block truncate text-base font-semibold text-navy dark:text-slate-100 hover:text-teal-dark dark:hover:text-teal"
                           >
                             {claim.item.title}
                           </Link>
                         ) : (
-                          <p className="mt-1.5 text-base font-semibold text-navy">
+                          <p className="mt-1.5 text-base font-semibold text-navy dark:text-slate-100">
                             Item no longer available
                           </p>
                         )}
@@ -195,15 +195,15 @@ export function MyClaims() {
             )}
 
             {/* ------------------------------------------------ Claims on my items */}
-            <h2 className="mt-10 flex items-center gap-2 text-lg font-semibold text-navy">
+            <h2 className="mt-10 flex items-center gap-2 text-lg font-semibold text-navy dark:text-slate-100">
               <HandHeart className="h-5 w-5 text-amber-600" />
               Claims on my items
               <span className="text-sm font-medium text-slate-text/60">
                 ({claimsOnMyItems.length})
               </span>
             </h2>
-            <p className="mt-2 flex items-start gap-2 rounded-xl bg-navy/5 px-3.5 py-3 text-xs leading-5 text-slate-text/85">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy" />
+            <p className="mt-2 flex items-start gap-2 rounded-xl bg-navy/5 dark:bg-white/5 px-3.5 py-3 text-xs leading-5 text-slate-text/85">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-navy dark:text-slate-100" />
               <span>
                 This section is <strong>view only</strong>. Only the admin
                 can approve or reject claims — you cannot change a claim's
@@ -224,7 +224,7 @@ export function MyClaims() {
                 {claimsOnMyItems.map((claim) => (
                   <li
                     key={claim.id}
-                    className="rounded-2xl border border-navy/10 bg-white p-4 shadow-sm sm:p-5"
+                    className="rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5"
                   >
                     <div className="flex gap-4">
                       <ItemThumb
@@ -241,12 +241,12 @@ export function MyClaims() {
                         {claim.item ? (
                           <Link
                             to={`/items/${claim.item.id}`}
-                            className="mt-1.5 block truncate text-base font-semibold text-navy hover:text-teal-dark"
+                            className="mt-1.5 block truncate text-base font-semibold text-navy dark:text-slate-100 hover:text-teal-dark dark:hover:text-teal"
                           >
                             {claim.item.title}
                           </Link>
                         ) : (
-                          <p className="mt-1.5 text-base font-semibold text-navy">
+                          <p className="mt-1.5 text-base font-semibold text-navy dark:text-slate-100">
                             Item no longer available
                           </p>
                         )}
@@ -263,7 +263,7 @@ export function MyClaims() {
                               {initialsOf(claim.claimant?.full_name ?? '?')}
                             </span>
                           )}
-                          <p className="text-sm font-medium text-navy">
+                          <p className="text-sm font-medium text-navy dark:text-slate-100">
                             Claimed by{' '}
                             {claim.claimant?.full_name ?? 'a ReFind user'}
                           </p>

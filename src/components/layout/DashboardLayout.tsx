@@ -5,10 +5,11 @@ import {
   FilePlus2,
   HandHeart,
   LayoutDashboard,
-  SearchCheck,
   UserRound,
 } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Logo } from '../ui/Logo'
+import { ThemeToggle } from '../ui/ThemeToggle'
 import { useAuth } from '../../context/AuthContext'
 import { useNotifications } from '../../hooks/useNotifications'
 
@@ -26,7 +27,7 @@ const itemClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
     isActive
       ? 'bg-navy text-white'
-      : 'text-slate-text hover:bg-navy/5 hover:text-navy'
+      : 'text-slate-text hover:bg-navy/5 dark:hover:bg-white/5 hover:text-navy dark:hover:text-slate-100'
   }`
 
 export function DashboardLayout() {
@@ -37,22 +38,20 @@ export function DashboardLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-offwhite lg:flex-row">
-      <aside className="w-full shrink-0 border-b border-navy/10 bg-white lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
+      <aside className="w-full shrink-0 border-b border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-4 py-4 lg:px-5">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal">
-              <SearchCheck className="h-5 w-5 text-white" />
-            </span>
-            <span className="font-heading text-lg font-bold text-navy">
-              Re<span className="text-teal">Find</span>
-            </span>
+          <Link to="/" aria-label="ReFind home">
+            <Logo tone="dark" textClassName="text-lg" />
           </Link>
-          <Link to="/" className="text-xs font-medium text-slate-text/70 hover:text-navy lg:hidden">
-            Back to site
-          </Link>
+          <div className="flex items-center gap-1">
+            <ThemeToggle tone="dark" />
+            <Link to="/" className="text-xs font-medium text-slate-text/70 hover:text-navy dark:hover:text-slate-100 lg:hidden">
+              Back to site
+            </Link>
+          </div>
         </div>
         <div className="px-4 pb-2 lg:px-5">
-          <p className="truncate text-sm font-semibold text-navy">
+          <p className="truncate text-sm font-semibold text-navy dark:text-slate-100">
             {profile?.full_name ?? 'My Account'}
           </p>
           <p className="truncate text-xs text-slate-text/65">

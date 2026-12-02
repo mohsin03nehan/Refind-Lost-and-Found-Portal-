@@ -100,10 +100,10 @@ export function ClaimForm({ itemId, onSuccess }: ClaimFormProps) {
         <FieldError message={fieldErrors.details} />
       </div>
 
-      <p className="mt-3 flex items-start gap-2 rounded-xl bg-navy/5 px-3.5 py-3 text-xs leading-5 text-slate-text/85">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-navy" />
+      <p className="mt-3 flex items-start gap-2 rounded-xl bg-navy/5 dark:bg-white/5 px-3.5 py-3 text-xs leading-5 text-slate-text/85">
+        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-navy dark:text-slate-100" />
         <span>
-          <strong className="font-semibold text-navy">Private.</strong> Only
+          <strong className="font-semibold text-navy dark:text-slate-100">Private.</strong> Only
           you, the item's reporter (view only) and the admin can see these
           proof details — they are never shown publicly. The admin decides
           every claim; the reporter cannot approve or reject it.

@@ -112,7 +112,7 @@ export function ResetPassword() {
         </Link>
         <p className="mt-5 text-center text-sm text-slate-text/75">
           Or go back to{' '}
-          <Link to="/login" className="font-semibold text-teal-dark hover:underline">
+          <Link to="/login" className="font-semibold text-teal-dark dark:text-teal hover:underline">
             log in
           </Link>
         </p>

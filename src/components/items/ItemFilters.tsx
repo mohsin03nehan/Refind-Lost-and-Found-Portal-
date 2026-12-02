@@ -93,7 +93,7 @@ export function ItemFilters({
     values.sort !== 'newest'
 
   return (
-    <div className="rounded-2xl border border-navy/10 bg-white p-4 shadow-sm sm:p-5">
+    <div className="rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="sm:col-span-2 lg:col-span-1">
           <label htmlFor="filter-q" className={labelClass}>
@@ -212,7 +212,7 @@ export function ItemFilters({
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-teal-dark transition-colors hover:bg-teal/10"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-teal-dark dark:text-teal transition-colors hover:bg-teal/10"
           >
             <RotateCcw className="h-4 w-4" />
             Clear filters

@@ -36,10 +36,10 @@ const ALL_STATUSES: ReportStatus[] = [
 ]
 
 const selectClass =
-  'rounded-xl border border-navy/20 bg-white px-3 py-2.5 text-sm text-slate-text outline-none transition-colors focus:border-teal focus:ring-2 focus:ring-teal/20'
+  'rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-text outline-none transition-colors focus:border-teal focus:ring-2 focus:ring-teal/20'
 
 const statusButtonClass =
-  'inline-flex items-center justify-center rounded-lg border border-navy/25 bg-white px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center justify-center rounded-lg border border-navy/25 dark:border-white/25 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-navy dark:text-slate-100 transition-colors hover:border-navy dark:hover:border-slate-100 hover:bg-navy/5 dark:hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60'
 
 /**
  * Manage Reports (Module 11) — moderation over EVERY report, including
@@ -131,7 +131,7 @@ export function ManageReports() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <h1 className="flex items-center gap-2.5 text-2xl font-bold sm:text-3xl">
-        <ClipboardList className="h-7 w-7 text-teal-dark" />
+        <ClipboardList className="h-7 w-7 text-teal-dark dark:text-teal" />
         Manage Reports
       </h1>
       <p className="mt-2 text-sm leading-6 text-slate-text/85 sm:text-base">
@@ -139,8 +139,8 @@ export function ManageReports() {
         removed reports, which only admins and their owners can still
         see.
       </p>
-      <p className="mt-3 flex items-start gap-2 rounded-xl bg-navy/5 px-3.5 py-3 text-xs leading-5 text-slate-text/85">
-        <Bell className="mt-0.5 h-4 w-4 shrink-0 text-navy" />
+      <p className="mt-3 flex items-start gap-2 rounded-xl bg-navy/5 dark:bg-white/5 px-3.5 py-3 text-xs leading-5 text-slate-text/85">
+        <Bell className="mt-0.5 h-4 w-4 shrink-0 text-navy dark:text-slate-100" />
         <span>
           Status changes notify the reporter automatically — the database
           sends them a notification whenever an admin changes their
@@ -167,7 +167,7 @@ export function ManageReports() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by title or location…"
               aria-label="Search reports by title or location"
-              className="w-full rounded-xl border border-navy/20 bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-text outline-none transition-colors placeholder:text-slate-text/40 focus:border-teal focus:ring-2 focus:ring-teal/20"
+              className="w-full rounded-xl border border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 py-2.5 pl-10 pr-3.5 text-sm text-slate-text outline-none transition-colors placeholder:text-slate-text/40 focus:border-teal focus:ring-2 focus:ring-teal/20"
             />
           </div>
           <select
@@ -212,7 +212,7 @@ export function ManageReports() {
               return (
                 <li
                   key={report.id}
-                  className="rounded-2xl border border-navy/10 bg-white p-4 shadow-sm sm:p-5"
+                  className="rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-5"
                 >
                   <div className="flex gap-4">
                     {report.image_url ? (
@@ -222,7 +222,7 @@ export function ManageReports() {
                         className="hidden h-20 w-20 shrink-0 rounded-xl object-cover sm:block"
                       />
                     ) : (
-                      <span className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-slate-text/40 sm:flex">
+                      <span className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-navy/5 dark:bg-white/5 text-slate-text/40 sm:flex">
                         <ImageOff className="h-7 w-7" />
                       </span>
                     )}
@@ -239,14 +239,14 @@ export function ManageReports() {
                         )}
                       </div>
 
-                      <h3 className="mt-1.5 truncate text-base font-semibold text-navy">
+                      <h3 className="mt-1.5 truncate text-base font-semibold text-navy dark:text-slate-100">
                         {report.title}
                       </h3>
 
                       <p className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-slate-text/70">
                         <span>
                           Reported by{' '}
-                          <span className="font-medium text-navy">
+                          <span className="font-medium text-navy dark:text-slate-100">
                             {report.reporter?.full_name ?? 'a ReFind user'}
                           </span>
                           {report.reporter?.email && (

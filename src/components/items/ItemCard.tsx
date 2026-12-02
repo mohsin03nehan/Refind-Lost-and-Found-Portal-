@@ -11,7 +11,7 @@ export function ReportTypeBadge({ type }: { type: 'lost' | 'found' }) {
       Lost
     </span>
   ) : (
-    <span className="inline-flex items-center rounded-full bg-teal/10 px-2.5 py-0.5 text-xs font-semibold text-teal-dark">
+    <span className="inline-flex items-center rounded-full bg-teal/10 px-2.5 py-0.5 text-xs font-semibold text-teal-dark dark:text-teal">
       Found
     </span>
   )
@@ -22,7 +22,7 @@ export function ItemCard({ item }: { item: PublicItemReport }) {
   return (
     <Link
       to={`/items/${item.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm transition-shadow hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm transition-shadow hover:shadow-md"
     >
       {item.image_url ? (
         <img
@@ -32,7 +32,7 @@ export function ItemCard({ item }: { item: PublicItemReport }) {
           loading="lazy"
         />
       ) : (
-        <div className="flex h-44 w-full items-center justify-center bg-navy/5">
+        <div className="flex h-44 w-full items-center justify-center bg-navy/5 dark:bg-white/5">
           <span className="flex flex-col items-center gap-2 text-slate-text/40">
             <ImageOff className="h-8 w-8" />
             <span className="text-xs font-medium">No photo</span>
@@ -52,7 +52,7 @@ export function ItemCard({ item }: { item: PublicItemReport }) {
           )}
         </div>
 
-        <h3 className="line-clamp-2 text-base font-semibold leading-snug text-navy group-hover:text-teal-dark">
+        <h3 className="line-clamp-2 text-base font-semibold leading-snug text-navy dark:text-slate-100 group-hover:text-teal-dark dark:group-hover:text-teal">
           {item.title}
         </h3>
         <p className="mt-1.5 line-clamp-2 text-sm leading-5 text-slate-text/75">

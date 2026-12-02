@@ -4,7 +4,7 @@ import { ReportItemForm } from '../../components/items/ReportItemForm'
 export function ReportFound() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 p-6 shadow-sm sm:p-8">
         <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-teal/10">
           <HandHeart className="h-5 w-5 text-teal" />
         </span>

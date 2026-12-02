@@ -184,7 +184,7 @@ export function ItemDetails() {
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <Link
         to="/browse"
-        className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-dark hover:text-teal"
+        className="mb-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-dark dark:text-teal hover:text-teal"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Browse Items
@@ -192,7 +192,7 @@ export function ItemDetails() {
 
       <SuccessBanner message={state.message ?? null} />
 
-      <div className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 shadow-sm">
         {item.image_url ? (
           <img
             src={item.image_url}
@@ -200,7 +200,7 @@ export function ItemDetails() {
             className="h-64 w-full object-cover sm:h-80"
           />
         ) : (
-          <div className="flex h-48 w-full items-center justify-center bg-navy/5 sm:h-56">
+          <div className="flex h-48 w-full items-center justify-center bg-navy/5 dark:bg-white/5 sm:h-56">
             <span className="flex flex-col items-center gap-2 text-slate-text/40">
               <ImageOff className="h-10 w-10" />
               <span className="text-sm font-medium">No photo provided</span>
@@ -232,7 +232,7 @@ export function ItemDetails() {
                 <dt className="text-xs font-semibold uppercase tracking-wide text-slate-text/55">
                   {d.label}
                 </dt>
-                <dd className="mt-1 text-sm font-medium text-navy">
+                <dd className="mt-1 text-sm font-medium text-navy dark:text-slate-100">
                   {d.value}
                 </dd>
               </div>
@@ -260,7 +260,7 @@ export function ItemDetails() {
 
           {/* Reporter — public-safe info only (name + avatar + join date) */}
           {item.reporter && (
-            <div className="mt-7 flex items-center gap-3.5 rounded-2xl border border-navy/10 p-4">
+            <div className="mt-7 flex items-center gap-3.5 rounded-2xl border border-navy/10 dark:border-white/10 p-4">
               {item.reporter.avatar_url ? (
                 <img
                   src={item.reporter.avatar_url}
@@ -273,7 +273,7 @@ export function ItemDetails() {
                 </span>
               )}
               <div>
-                <p className="text-sm font-semibold text-navy">
+                <p className="text-sm font-semibold text-navy dark:text-slate-100">
                   {item.reporter.full_name}
                 </p>
                 <p className="text-xs text-slate-text/65">
@@ -287,8 +287,8 @@ export function ItemDetails() {
           {/* Actions */}
           {isOwner ? (
             <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-teal/10 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="flex items-start gap-2 text-sm font-medium text-navy">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" />
+              <p className="flex items-start gap-2 text-sm font-medium text-navy dark:text-slate-100">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark dark:text-teal" />
                 This is your report. You can change its status or delete it
                 from My Reports.
               </p>
@@ -300,7 +300,7 @@ export function ItemDetails() {
             user ? (
               <div className="mt-6 rounded-2xl bg-amber/10 p-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="flex items-center gap-2 text-sm font-semibold text-navy">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-navy dark:text-slate-100">
                     <HandHeart className="h-4 w-4 shrink-0 text-amber-600" />
                     Think this item is yours?
                   </p>
@@ -321,7 +321,7 @@ export function ItemDetails() {
                       Track it any time in{' '}
                       <Link
                         to="/my-claims"
-                        className="font-semibold text-teal-dark hover:text-teal"
+                        className="font-semibold text-teal-dark dark:text-teal hover:text-teal"
                       >
                         My Claims
                       </Link>
@@ -329,7 +329,7 @@ export function ItemDetails() {
                     </p>
                     {myClaim.status === 'rejected' &&
                       (claimFormOpen ? (
-                        <div className="mt-4 rounded-xl bg-white/70 p-4">
+                        <div className="mt-4 rounded-xl bg-white/70 p-4 dark:bg-slate-900/70">
                           <ClaimForm
                             itemId={item.id}
                             onSuccess={(claim) => {
@@ -379,7 +379,7 @@ export function ItemDetails() {
               </div>
             ) : (
               <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-amber/10 p-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="flex items-start gap-2 text-sm font-medium text-navy">
+                <p className="flex items-start gap-2 text-sm font-medium text-navy dark:text-slate-100">
                   <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                   Think this item is yours? Log in to submit a claim with
                   your private proof of ownership.
@@ -395,8 +395,8 @@ export function ItemDetails() {
             )
           ) : isLost && !isOwner ? (
             <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-teal/10 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="flex items-start gap-2 text-sm font-medium text-navy">
-                <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" />
+              <p className="flex items-start gap-2 text-sm font-medium text-navy dark:text-slate-100">
+                <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark dark:text-teal" />
                 Have you found this item? Report it as found so the owner
                 can spot the match.
               </p>

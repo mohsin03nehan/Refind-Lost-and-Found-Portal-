@@ -103,12 +103,12 @@ export function Login() {
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="password" className="text-sm font-medium text-navy">
+            <label htmlFor="password" className="text-sm font-medium text-navy dark:text-slate-100">
               Password
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs font-semibold text-teal-dark hover:underline"
+              className="text-xs font-semibold text-teal-dark dark:text-teal hover:underline"
             >
               Forgot password?
             </Link>
@@ -131,7 +131,7 @@ export function Login() {
       </form>
       <p className="mt-5 text-center text-sm text-slate-text/75">
         New to ReFind?{' '}
-        <Link to="/signup" className="font-semibold text-teal-dark hover:underline">
+        <Link to="/signup" className="font-semibold text-teal-dark dark:text-teal hover:underline">
           Create an account
         </Link>
       </p>

@@ -51,13 +51,13 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-navy">
-        <Icon className="h-5 w-5 text-teal-dark" />
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-navy dark:text-slate-100">
+        <Icon className="h-5 w-5 text-teal-dark dark:text-teal" />
         {title}
       </h2>
       <Link
         to={linkTo}
-        className="shrink-0 text-sm font-semibold text-teal-dark hover:text-teal"
+        className="shrink-0 text-sm font-semibold text-teal-dark dark:text-teal hover:text-teal"
       >
         {linkLabel}
       </Link>
@@ -171,13 +171,13 @@ export function Dashboard() {
                 icon={HandHeart}
                 label="Found reports submitted"
                 value={reportCounts?.found ?? 0}
-                chipClass="bg-teal/10 text-teal-dark"
+                chipClass="bg-teal/10 text-teal-dark dark:text-teal"
               />
               <StatCard
                 icon={Activity}
                 label="Active reports"
                 value={reportCounts?.active ?? 0}
-                chipClass="bg-navy/5 text-navy"
+                chipClass="bg-navy/5 dark:bg-white/5 text-navy dark:text-slate-100"
               />
               <StatCard
                 icon={CheckCircle2}
@@ -217,7 +217,7 @@ export function Dashboard() {
                 linkLabel="View all reports"
               />
               {recentReports.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-navy/20 bg-white px-5 py-6 text-sm text-slate-text/75">
+                <p className="rounded-2xl border border-dashed border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 px-5 py-6 text-sm text-slate-text/75">
                   You have not submitted any reports yet. Report a lost or
                   found item and it will show up here.
                 </p>
@@ -239,7 +239,7 @@ export function Dashboard() {
                 linkLabel="View all claims"
               />
               {recentClaims.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-navy/20 bg-white px-5 py-6 text-sm text-slate-text/75">
+                <p className="rounded-2xl border border-dashed border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 px-5 py-6 text-sm text-slate-text/75">
                   You have not submitted any claims yet. Claims you make on
                   found items will appear here with their status.
                 </p>
@@ -248,17 +248,17 @@ export function Dashboard() {
                   {recentClaims.map((claim) => (
                     <li
                       key={claim.id}
-                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm"
+                      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-navy/10 dark:border-white/10 bg-white dark:bg-slate-900 px-4 py-3.5 shadow-sm"
                     >
                       {claim.item ? (
                         <Link
                           to={`/items/${claim.item.id}`}
-                          className="min-w-0 flex-1 truncate text-sm font-semibold text-navy hover:text-teal-dark"
+                          className="min-w-0 flex-1 truncate text-sm font-semibold text-navy dark:text-slate-100 hover:text-teal-dark dark:hover:text-teal"
                         >
                           {claim.item.title}
                         </Link>
                       ) : (
-                        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-navy">
+                        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-navy dark:text-slate-100">
                           Item no longer available
                         </span>
                       )}
@@ -281,7 +281,7 @@ export function Dashboard() {
                 linkLabel="View all notifications"
               />
               {recentNotifications.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-navy/20 bg-white px-5 py-6 text-sm text-slate-text/75">
+                <p className="rounded-2xl border border-dashed border-navy/20 dark:border-white/15 bg-white dark:bg-slate-900 px-5 py-6 text-sm text-slate-text/75">
                   No notifications yet. You will be notified about claims
                   on your items, decisions on your claims, and changes to
                   your reports.
