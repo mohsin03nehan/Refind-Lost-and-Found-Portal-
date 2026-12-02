@@ -15,7 +15,7 @@ This is an academic project for the 7th-semester Software Engineering subject **
 | Routing | React Router |
 | Icons | Lucide React |
 | Cloud backend (BaaS) | Supabase — Auth, PostgreSQL, Storage, Realtime, Row Level Security |
-| Hosting (Phase 8) | Vercel |
+| Hosting | Vercel (auto-deploys on every push to `main`) |
 | Version control | GitHub |
 
 No MongoDB, no separate Node/Express backend, no paid APIs, no maps/GPS, no AI APIs.
@@ -139,6 +139,7 @@ Settled project decisions:
 │                           # triggers, 006 seed categories; 007 suspension
 │                           # enforcement (Phase 7)
 ├── docs/TESTING.md         # Phase 7 test report (cases + live results)
+├── docs/ReFind-Final-Project-Report.pdf   # final project report (18 pages)
 └── src/
     ├── main.tsx
     ├── App.tsx             # router + route guards
@@ -186,6 +187,9 @@ Settled project decisions:
 - Primary Deep Navy `#172B4D`, Accent Teal `#14B8A6`, Background Off-White `#F8FAFC`, Highlight Amber `#F59E0B`, Text Slate `#334155`, Success Light Green `#DCFCE7`
 - Inter for body text, Poppins for headings; rounded cards, subtle shadows, responsive layouts for desktop, tablet and mobile
 - No fake data and no invented statistics anywhere — homepage counts and listings will always come from real database records, with honest empty states until then
+- **Logo:** a location pin with a magnifying-glass lens (finding + location in one mark), in navy/teal — `public/logo.svg`, shown in the navbar, footer and dashboard sidebars; a simplified version (`public/favicon.svg`) is the browser-tab icon
+- **Dark / light mode:** a sun/moon toggle in the navbar and sidebars switches the whole app between bright and dark themes; the choice is saved per device (`localStorage`) and the first visit follows the system preference
+- **Browser tab title:** "Refind - Lost and Found Portal"; the hero heading ("Lost Something? ReFind It!") is centered at every screen width
 
 ## Deployment (Phase 8)
 
@@ -236,6 +240,11 @@ So that password-reset and email links land on the deployed app, go to Supabase 
 | 6 | Admin dashboard — users, reports, claims | ✅ Done |
 | 7 | Testing (full journey + cross-user privacy checks) and polish | ✅ Done — quality sweep, test report (docs/TESTING.md), migration 007 applied live; consolidated regression 15/15 passed incl. the suspension cycle |
 | 8 | Vercel deployment + final documentation | ✅ Done — live at https://refind-lost-and-found-portal.vercel.app/ (auto-deploys on every push to main) |
+| — | Design update (post-deployment polish) | ✅ Done (2026-12-02) — ReFind logo + favicon, dark/light mode toggle, centered hero, browser tab title "Refind - Lost and Found Portal", footer text cleanup |
+
+## Project Report
+
+The **Final Project Report** (18 pages, PDF) is included in this repository: [docs/ReFind-Final-Project-Report.pdf](./docs/ReFind-Final-Project-Report.pdf) — introduction, requirements, system & database design, implementation, cloud concepts applied, testing results and deployment. Detailed test cases live in [docs/TESTING.md](./docs/TESTING.md).
 
 ## License
 
