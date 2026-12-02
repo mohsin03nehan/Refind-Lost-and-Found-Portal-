@@ -112,9 +112,9 @@ export function Home() {
           <p className="mb-4 inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal">
             Cloud-Based Lost &amp; Found Portal
           </p>
-          <h1 className="mx-auto max-w-3xl text-balance text-center text-4xl font-bold leading-tight text-white sm:text-5xl">
-            Lost Something?{' '}
-            <span className="whitespace-nowrap text-teal">ReFind It!</span>
+          <h1 className="flex w-full max-w-3xl flex-col items-center text-center text-4xl font-bold leading-tight text-white sm:text-5xl">
+            <span className="block text-center">Lost Something?</span>
+            <span className="block text-center text-teal">ReFind It!</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
             ReFind is one central place to report lost belongings, report items

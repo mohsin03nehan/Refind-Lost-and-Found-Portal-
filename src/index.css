@@ -34,7 +34,7 @@
 }
 
 body {
-  @apply bg-offwhite font-sans text-slate-text antialiased;
+  @apply overflow-x-hidden bg-offwhite font-sans text-slate-text antialiased;
 }
 
 h1,
