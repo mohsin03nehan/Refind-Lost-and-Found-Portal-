@@ -6,7 +6,7 @@ https://refind-lost-and-found-portal.vercel.app/
 
 ReFind is a centralized online platform that helps people report lost belongings, report found items, search for missing belongings, and submit claims to recover their property — replacing physical notice boards, manual announcements, and scattered social media posts with one organized, secure, and accessible cloud-based platform.
 
-This is an academic project for the 7th-semester Software Engineering subject **Cloud Computing** at Islamia University Bahawalpur (IUB). It demonstrates genuine cloud concepts: cloud authentication, a cloud database, cloud file storage, real-time updates, and Row Level Security — all through Supabase.
+It demonstrates genuine cloud concepts: cloud authentication, a cloud database, cloud file storage, real-time updates, and Row Level Security — all through Supabase.
 
 ## Tech Stack
 
